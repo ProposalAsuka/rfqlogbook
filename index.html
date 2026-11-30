@@ -7594,6 +7594,10 @@ body:not([data-view="active"]) .opdock #sortW,body:not([data-view="active"]) .op
 /* 2. Akun + auto-sync benar-benar di dasar sidebar */
 #app aside.side{padding-bottom:0!important}
 #app aside.side .sd-dock{box-shadow:none}
+/* Sidebar PC: lebar ringkas 330px (sama dengan laci HP); layar >=1600px tidak lagi 540px/2 kolom */
+@media (min-width:801px){
+  html .app:not(.collapsed) .side,html .app.hide-side .side{width:330px;display:flex;flex-direction:column;grid-template-columns:none}
+}
 /* 4. Header: kartu sapaan + strip decision */
 html[data-theme] .hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;padding:14px 16px;border-radius:20px;border:1px solid color-mix(in srgb,var(--accent,#5b7cfa) 40%,var(--sd2-line,rgba(127,127,127,.25)));background:linear-gradient(115deg,color-mix(in srgb,var(--accent,#5b7cfa) 15%,transparent),transparent 72%),var(--sd2-card,var(--card,#fff))}
 html[data-theme] .hero-top>div{display:block;min-width:0}
