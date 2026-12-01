@@ -7943,6 +7943,8 @@ html[data-theme=light] .wk-chip{color:#0b8a5c}
   if(window.__wk) return; window.__wk = 1;
   var JAM_MULAI = 8, JAM_SELESAI = 17;
   var CUTI_BERSAMA_LIBUR = true;   // true = cuti bersama dianggap libur; false = hanya libur nasional
+  var PENGINGAT_ULANG_MENIT = 60;  // ingatkan lagi tiap N menit selama masih membuka aplikasi setelah 17:00 (0 = mati)
+  var KEMBALI_MENIT = 10;          // muncul lagi bila kembali ke aplikasi setelah pergi >= N menit
   var HARI_LIBUR = {
     '2026-01-01':['Tahun Baru 2026','n'],'2026-01-16':['Isra Mikraj','n'],'2026-02-16':['Cuti Bersama Imlek','c'],'2026-02-17':['Tahun Baru Imlek','n'],
     '2026-03-18':['Cuti Bersama Nyepi','c'],'2026-03-19':['Hari Suci Nyepi','n'],'2026-03-20':['Cuti Bersama Idulfitri','c'],'2026-03-21':['Idulfitri','n'],'2026-03-22':['Idulfitri','n'],
@@ -8033,19 +8035,27 @@ html[data-theme=light] .wk-chip{color:#0b8a5c}
     return w;
   }
   function doy(d){ return Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(d.getFullYear(), 0, 0)) / 86400000); }
-  function pesan(d){
-    var h = d.getHours(), n = doy(d), besok = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), ib = info(besok);
+  function pesan(d, extra){
+    var h = d.getHours(), x = extra || 0, n = doy(d) + x, besok = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), ib = info(besok);
     if(h >= 19) return ['\uD83C\uDF19'].concat(MALAM[n % MALAM.length]);
-    if(d.getDay() === 5) return ['\uD83C\uDF89'].concat(JUMAT[Math.floor(n / 7) % JUMAT.length]);
-    if(ib.libur && besok.getDay() !== 0 && besok.getDay() !== 6) return ['\uD83C\uDF89', 'Besok libur: ' + ib.nama, 'Malam ini boleh tidur tanpa alarm. Selamat beristirahat.'];
+    if(d.getDay() === 5) return ['\uD83C\uDF89'].concat(JUMAT[(Math.floor(doy(d) / 7) + x) % JUMAT.length]);
+    if(ib.libur && besok.getDay() !== 0 && besok.getDay() !== 6 && x % 2 === 0) return ['\uD83C\uDF89', 'Besok libur: ' + ib.nama, 'Malam ini boleh tidur tanpa alarm. Selamat beristirahat.'];
     return ['\uD83C\uDFE0'].concat(PULANG[n % PULANG.length]);
   }
+  /* Notifikasi rehat: muncul tiap aplikasi dibuka/di-refresh setelah 17:00 (hari kerja), saat jam menyentuh 17:00,
+     saat kembali ke aplikasi setelah pergi >= KEMBALI_MENIT, dan diingatkan ulang tiap PENGINGAT_ULANG_MENIT. Isi berganti tiap kemunculan. */
+  var armed = true, lastShown = 0, hiddenAt = 0;
+  function ready(){ var l = G('loginScreen'); return !!(window.S && Array.isArray(S.rows) && S.rows.length) && !(l && l.classList.contains('open')); }
   function toast(d){
-    var st = info(d); if(st.libur) return;
+    if(info(d).libur) return;
     if(d.getHours() < JAM_SELESAI) return;
-    var k = 'rfq_pulang_' + key(d);
-    try{ if(localStorage.getItem(k)) return; localStorage.setItem(k, '1'); }catch(e){}
-    var m = pesan(d), t = G('wkToast');
+    var ulang = (window.__wkRemindMs != null ? window.__wkRemindMs : PENGINGAT_ULANG_MENIT * 60000);
+    if(!armed && ulang > 0 && lastShown && Date.now() - lastShown >= ulang) armed = true;
+    if(!armed || document.hidden || !ready()) return;
+    armed = false; lastShown = Date.now();
+    var k = 'rfq_pulang_n_' + key(d), c = 0;
+    try{ c = +localStorage.getItem(k) || 0; localStorage.setItem(k, String(c + 1)); }catch(e){}
+    var m = pesan(d, c), t = G('wkToast');
     if(!t){
       t = document.createElement('div'); t.id = 'wkToast'; t.setAttribute('role', 'status');
       t.innerHTML = '<div class="wt-i"></div><div class="wt-b"><b></b><span></span></div><button type="button" class="wt-x" aria-label="Tutup">\u2715</button>';
@@ -8056,6 +8066,12 @@ html[data-theme=light] .wk-chip{color:#0b8a5c}
     requestAnimationFrame(function(){ t.classList.add('on'); });
     clearTimeout(t.__h); t.__h = setTimeout(function(){ t.classList.remove('on'); }, 16000);
   }
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) hiddenAt = Date.now();
+    else if(hiddenAt && Date.now() - hiddenAt >= KEMBALI_MENIT * 60000){ armed = true; hiddenAt = 0; }
+  });
+  window.addEventListener('pageshow', function(e){ if(e.persisted) armed = true; });
+  window.wkReopen = function(){ armed = true; };
   function tick(force){
     var d = now(), w = ensure();
     if(w){
