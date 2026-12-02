@@ -8116,6 +8116,28 @@ html[data-theme=light] .wk-chip{color:#0b8a5c}
   tick(true);
 })();
 </script>
+<style id="v207i-tbl">
+/* V 2.0.7 revisi i: tabel RFQ Aktif PC - kolom pendek dikunci, Remark mengambil seluruh sisa lebar, baris lebih rapat */
+@media (min-width:801px){
+  html[data-theme] #view-active #tblActive{table-layout:fixed!important;width:100%!important;min-width:960px}
+  html[data-theme] #view-active #tblActive th:nth-child(1){width:46px!important}
+  html[data-theme] #view-active #tblActive th:nth-child(2){width:92px!important}
+  html[data-theme] #view-active #tblActive th:nth-child(3){width:19%!important}
+  html[data-theme] #view-active #tblActive th:nth-child(4){width:15%!important}
+  html[data-theme] #view-active #tblActive th:nth-child(5){width:94px!important}
+  html[data-theme] #view-active #tblActive th:nth-child(6){width:142px!important}
+  html[data-theme] #view-active #tblActive th:nth-child(7){width:158px!important}
+  html[data-theme] #view-active #tblActive th:last-child{width:auto!important}
+  html[data-theme] #view-active #tblActive th{padding:9px 9px!important}
+  html[data-theme] #view-active #tblActive td{padding:10px 9px!important;overflow-wrap:anywhere}
+  html[data-theme] #view-active #tblActive td.ttl,html[data-theme] #view-active #tblActive td:nth-child(4),html[data-theme] #view-active #tblActive td:nth-child(6),html[data-theme] #view-active #tblActive td:last-child{min-width:0!important;max-width:none!important}
+  html[data-theme] #view-active #tblActive td.ttl a.lnk:after{content:"\00a0\2197"!important;white-space:nowrap}
+  html[data-theme] #view-active #tblActive td.ttl .tdr{margin-top:5px!important}
+  html[data-theme] #view-active #tblActive td.sub .sw{margin-top:4px!important}
+  html[data-theme] #view-active #tblActive td:last-child>div{max-width:none!important;width:auto!important}
+  html[data-theme] #view-active #tblActive td:last-child .remark{-webkit-line-clamp:3!important;margin-bottom:2px!important}
+}
+</style>
 <!-- ===== PATCH HAPTIC TOUCH v21.10.1 — tempel TEPAT DI ATAS </body> ===== -->
 <style>
 /* Patch Haptic Touch v21.10 — tanpa seleksi teks; geser-lalu-lepas pada item */
