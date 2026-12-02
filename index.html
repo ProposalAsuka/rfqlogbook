@@ -7943,7 +7943,7 @@ html[data-theme=light] .wk-chip{color:#0b8a5c}
   if(window.__wk) return; window.__wk = 1;
   var JAM_MULAI = 8, JAM_SELESAI = 17;
   var CUTI_BERSAMA_LIBUR = true;   // true = cuti bersama dianggap libur; false = hanya libur nasional
-  var PENGINGAT_ULANG_MENIT = 60;  // ingatkan lagi tiap N menit selama masih membuka aplikasi setelah 17:00 (0 = mati)
+  var PENGINGAT_ULANG_MENIT = 60;  // ingatkan lagi tiap N menit selama aplikasi masih dibuka (0 = mati)
   var KEMBALI_MENIT = 10;          // muncul lagi bila kembali ke aplikasi setelah pergi >= N menit
   var HARI_LIBUR = {
     '2026-01-01':['Tahun Baru 2026','n'],'2026-01-16':['Isra Mikraj','n'],'2026-02-16':['Cuti Bersama Imlek','c'],'2026-02-17':['Tahun Baru Imlek','n'],
@@ -8007,6 +8007,135 @@ html[data-theme=light] .wk-chip{color:#0b8a5c}
     ['Hore, hari Jumat','Tutup laptop, buka rencana santai. Selamat berakhir pekan.'],
     ['Akhir pekan sudah dekat','Istirahat yang cukup, Senin kita mulai lagi dengan segar.']
   ];
+  /* Sesi 2: hari kerja 08:00-17:00 -> motivasi lucu (satu kalimat per hari) */
+  var KERJA = [
+    ['Semangka semangat, kakak!','Hari ini dikupas satu per satu, biar manis di akhir.'],
+    ['Kopinya sudah? Gas!','Satu RFQ selesai, satu senyum bertambah.'],
+    ['Kamu keren, sungguh','Deadline boleh galak, tapi kamu lebih jago.'],
+    ['Mode produktif: ON','Notifikasi boleh bunyi, kamu tetap tenang.'],
+    ['Pelan asal selesai','Cepat asal benar. Dua-duanya juga boleh, kok.'],
+    ['Jangan lupa minum air','Otak juga butuh diisi ulang, bukan cuma kopi.'],
+    ['Target submit, kami datang!','Satu per satu, tanpa drama, tanpa overdue.'],
+    ['Bismillah, lancar jaya','Semoga Go semua, Not Go sedikit saja.'],
+    ['Senyum dulu, baru kerja','Wajah ceria bikin klien ikut setuju.'],
+    ['Regangkan bahu dulu','Tarik napas, lanjut lagi. Kamu sudah luar biasa.']
+  ];
+  /* Sesi 3: hari libur, dan hari kerja di luar 08:00-19:00 -> ajakan leha-leha (satu kalimat per hari) */
+  var LEHA = [
+    ['Ngapain kerja jam segini?','Waktunya leha-leha. Rebahan itu juga produktif, kok.'],
+    ['Mode santai: ON','Kerjaan boleh menunggu, kasur tidak.'],
+    ['Buka camilan, bukan logbook','Aplikasi ini tidak ke mana-mana. Camilannya yang cepat habis.'],
+    ['Ini bukan jam kerja','Taruh HP, ambil teh hangat, nikmati hidup.'],
+    ['Waktunya rebahan','Bantal sudah kangen. Temui dia.'],
+    ['RFQ bisa nanti','Deadline juga butuh tidur. Istirahat dulu.'],
+    ['Cuma ngintip, kan?','Boleh intip sebentar, lalu kembali leha-leha ya.'],
+    ['Hidup tidak melulu kerja','Cari matahari, cari makanan enak, cari alasan untuk tertawa.'],
+    ['Gaspol santai','Target satu-satunya hari ini: bahagia.'],
+    ['Seduh dulu minumannya','Kerjaan tidak kabur, kok. Santai dulu.']
+  ];
+  var SESI_PULANG_AKHIR = 19;   // sesi 1 (pulang) berlaku 17:00 sampai sebelum 19:00, hari kerja saja
+  /* Tambahan kalimat (agar tidak cepat berulang): KERJA 45, LEHA 45, PULANG 21, JUMAT 12. Urutan berganti tiap hari. */
+  KERJA = KERJA.concat([
+    ['Senin sampai Jumat, kita bisa','Kalau hari ini berat, ingat: kopi masih ada.'],
+    ['Jangan tunggu mood','Mood itu tamu. Disiplin yang punya rumah.'],
+    ['RFQ masuk, senyum juga masuk','Satu-satu saja, jangan panik duluan.'],
+    ['Hati-hati, semangat menular','Kamu semangat, meja sebelah ikut semangat.'],
+    ['Cek email, jangan baper','Isinya cuma kerjaan, bukan perasaan.'],
+    ['Kamu lebih kuat dari deadline','Dia cuma tanggal, kamu manusia yang tangguh.'],
+    ['Ayo, proposal-kan dunia','Mulai dari yang paling mendesak dulu ya.'],
+    ['Sedikit demi sedikit','Lama-lama jadi submit, lalu jadi Go.'],
+    ['Stand up, stretch up','Punggungmu juga ikut kerja keras hari ini.'],
+    ['Jangan lupa sarapan','Perut kenyang, kerja tenang, proposal pun lancar.'],
+    ['Fokus dulu, scroll nanti','Media sosial tidak kabur sebelum jam makan siang.'],
+    ['Kerja cerdas, tidur cukup','Dua-duanya bikin klien tersenyum.'],
+    ['Satu langkah kecil','Centang satu tugas, rasanya seperti menang undian.'],
+    ['Hari ini bisa jadi Go','Tinggal percaya diri dan kirim dokumennya.'],
+    ['Pelan tapi pasti submit','Kura-kura pun sampai garis finis tepat waktu.'],
+    ['Jadilah versi terbaikmu','Versi bangun kesiangan juga masih lumayan, kok.'],
+    ['Semangat itu murah','Gratis, tidak perlu approval siapa pun.'],
+    ['Tarik napas dalam-dalam','Habis itu buka daftar RFQ dengan gagah berani.'],
+    ['Kerja bareng itu seru','Tanya tim kalau bingung, jangan Google melulu.'],
+    ['Tidak ada RFQ yang mustahil','Yang ada hanya sudah dikerjakan atau belum.'],
+    ['Kamu ujung tombak','Tombaknya tajam kalau kopinya cukup.'],
+    ['Cek ulang sebelum kirim','Typo itu kecil, malunya bisa sampai Jumat.'],
+    ['Hari ini kamu bersinar','Silau sedikit tidak apa-apa, yang penting produktif.'],
+    ['Semut saja kerja bareng','Masa kita kalah semangat sama semut?'],
+    ['Jangan menunda-nunda','Besok sudah ada kerjaan baru yang antre juga.'],
+    ['Hadapi daftarnya dengan gagah','Overdue itu cuma teman lama yang rindu perhatian.'],
+    ['Kamu pantas bangga','Sudah sampai di jam kerja saja sudah prestasi.'],
+    ['Minum air putih dulu','Dehidrasi bikin proposal ikut layu.'],
+    ['Wajah serius, hati riang','Itulah rahasia profesional sejati.'],
+    ['Kerja ikhlas, hasil puas','Klien puas, atasan puas, kamu apalagi.'],
+    ['Fokus sepuluh menit saja','Sisanya biasanya jalan sendiri.'],
+    ['Yuk, kita selesaikan','Biar nanti sore bisa pulang dengan dada lapang.'],
+    ['Sorak dalam hati','Tidak perlu keras, yang penting semangatnya nyaring.'],
+    ['Cuma butuh satu centang','Yang pertama paling berat, sisanya menyusul.'],
+    ['Jadwal padat, hati lapang','Rumus sederhana untuk hari kerja yang waras.']
+  ]);
+  LEHA = LEHA.concat([
+    ['Jadwal hari ini: kosong','Nol alarm, nol rapat, nol drama.'],
+    ['Jangan cek email kantor','Notifikasinya boleh senyap, hatimu harus tenang.'],
+    ['Tidur itu produktif','Karena badan sedang menservis dirinya sendiri.'],
+    ['Waktunya ngopi santai','Tanpa target, tanpa deadline, tanpa grup kerja.'],
+    ['Layar boleh dimatikan','Dunia nyata punya pemandangan yang lebih bagus.'],
+    ['Kapan terakhir main keluar?','Hari ini boleh dicoba, matahari lagi baik hati.'],
+    ['Ada martabak, ada kasur','Dua hal itu cukup untuk bahagia hari ini.'],
+    ['Sabar, kasur memanggil','Dia sudah menunggu dengan penuh cinta.'],
+    ['Kerjaan bisa menunggu','Tapi film bagus dan teh hangat tidak bisa.'],
+    ['Waktunya mengisi baterai','Colok ke sofa sampai penuh seratus persen.'],
+    ['Bangun siang itu hak','Tidak perlu minta izin kepada alarm.'],
+    ['Hari ini jadi penonton','Biarkan dunia sibuk sendiri, kamu nonton dari kasur.'],
+    ['Tutup tab kerjaan','Buka tab nostalgia, makan, atau tidur siang.'],
+    ['Santai itu seni','Dan hari ini kamu seniman besarnya.'],
+    ['Jangan overthinking','Yang perlu dipikir hari ini cuma mau makan apa.'],
+    ['Ngapain buru-buru?','Tidak ada yang mengejar, kecuali rasa kantuk.'],
+    ['Logbook bisa ditunda','Liburan tidak, ia datang sebentar saja.'],
+    ['Waktunya manjakan diri','Beli yang enak, tidur yang nyenyak.'],
+    ['Cuma boleh lihat, ya','Hati-hati, nanti kebablasan jadi kerja.'],
+    ['Weekend vibes only','Vibes lain silakan antre di hari Senin.'],
+    ['Perut dulu, kerjaan nanti','Makan enak dulu, urusan dunia belakangan.'],
+    ['Tarik selimut lagi','Satu menit lagi bisa jadi satu jam. Tidak apa-apa.'],
+    ['Hari ini bebas tugas','Tugasmu hanya satu: menikmati hari.'],
+    ['Ayo, ajak keluarga jalan','Atau ajak diri sendiri jajan. Sama-sama bahagia.'],
+    ['Mode pesawat untuk kerjaan','Putuskan sinyal kerja, sambungkan sinyal bahagia.'],
+    ['Kamu sudah bekerja keras','Sekarang giliran waktu santai yang melayanimu.'],
+    ['Waktunya sunyi dan damai','Tidak ada rapat, tidak ada revisi. Nikmati.'],
+    ['Rebahan itu olahraga ringan','Setidaknya otot senyum ikut bergerak.'],
+    ['Ini jam rehat, bukan jam rapat','Tolak undangan apa pun dengan elegan.'],
+    ['Santai dulu, ketawa lagi','Hidup terlalu pendek untuk terburu-buru terus.'],
+    ['Camilan sudah siap?','Kalau belum, itu prioritas utama hari ini.'],
+    ['Cukup, ini waktumu','Untuk dirimu, keluarga, dan hal kecil yang bikin senang.'],
+    ['Kerjaan? Siapa itu?','Hari ini kita pura-pura belum kenal.'],
+    ['Santai, dunia tidak runtuh','Kalau satu RFQ menunggu sampai besok, dia baik-baik saja.'],
+    ['Target hari ini: bernapas','Sisanya bonus. Santai saja.'],
+    ['Hari ini jadwal padat','Rebahan, makan, rebahan lagi, makan lagi.']
+  ]);
+  PULANG = PULANG.concat([
+    ['Hari yang hebat, terima kasih','Kamu sudah berjuang. Sekarang giliran istirahat.'],
+    ['Waktunya pulang, jagoan','Jalan pulang juga bagian dari kerja keras.'],
+    ['Laptop sudah capek','Kasihani dia, dan dirimu, dengan menutupnya.'],
+    ['Sampai jumpa besok pagi','Ajak semangat baru, tinggalkan lelah hari ini.'],
+    ['Kerja sudah, sekarang hidup','Keluarga atau teman menunggu di rumah.'],
+    ['Hati-hati di jalan','Makan malam yang enak sudah menanti.'],
+    ['Cukup untuk hari ini','Sisanya dikerjakan besok dengan kepala segar.'],
+    ['Bahagia itu sederhana','Pulang tepat waktu, mandi air hangat, tidur nyenyak.'],
+    ['Jam kerja resmi selesai','Pengumuman: kamu boleh berhenti memikirkan RFQ.'],
+    ['Tinggalkan kerjaan di kantor','Bawa pulang senyum dan cerita seru saja.'],
+    ['Satu hari lagi tuntas','Tepuk tangan untuk diri sendiri, sekali saja.'],
+    ['Waktunya ganti mode','Dari mode kerja ke mode manusia biasa.'],
+    ['Pulang dulu, ya','Kopi besok pagi pasti rasanya lebih enak.'],
+    ['Cukup sudah, ayo rehat','Kamu bukan mesin, jangan diforsir terus.']
+  ]);
+  JUMAT = JUMAT.concat([
+    ['Jumat, akhirnya!','Satu langkah lagi menuju kasur sepanjang dua hari.'],
+    ['Weekend sudah mengetuk','Silakan bukakan pintu dengan senyum lebar.'],
+    ['Selamat berakhir pekan','Semoga RFQ-nya lancar, dan istirahatnya lebih lancar.'],
+    ['Jumat berkah, kerjaan tuntas','Sekarang saatnya menyiapkan rencana santai.'],
+    ['Jumat sore, hati ringan','Tinggal pulang, tanpa beban, tanpa lembur.'],
+    ['Dua hari tanpa alarm','Hadiah paling indah setelah lima hari berjuang.'],
+    ['Sampai jumpa hari Senin','Semoga rindunya tidak terlalu cepat datang.'],
+    ['Selamat menikmati akhir pekan','Kamu layak mendapat istirahat penuh.']
+  ]);
   function G(i){ return document.getElementById(i); }
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function now(){ return window.__wkFakeNow ? new Date(window.__wkFakeNow) : new Date(); }
@@ -8037,16 +8166,27 @@ html[data-theme=light] .wk-chip{color:#0b8a5c}
     return w;
   }
   function doy(d){ return Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(d.getFullYear(), 0, 0)) / 86400000); }
+  /* sesi popup: 'pulang' (hari kerja 17:00-19:00), 'kerja' (hari kerja 08:00-17:00), selain itu 'leha' (libur / di luar jam) */
+  function sesi(d){
+    if(info(d).libur) return 'leha';
+    var h = d.getHours();
+    if(h >= JAM_SELESAI && h < SESI_PULANG_AKHIR) return 'pulang';
+    if(h >= JAM_MULAI && h < JAM_SELESAI) return 'kerja';
+    return 'leha';
+  }
   function pesan(d){
-    var n = doy(d), besok = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), ib = info(besok);
+    var n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000), ss = sesi(d);
+    if(ss === 'kerja') return ['\uD83C\uDF49'].concat(KERJA[n % KERJA.length]);
+    if(ss === 'leha') return ['\uD83D\uDECB\uFE0F'].concat(LEHA[(n + 3) % LEHA.length]);
+    var besok = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), ib = info(besok);
     if(d.getDay() === 5) return ['\uD83C\uDF89'].concat(JUMAT[Math.floor(n / 7) % JUMAT.length]);
     if(ib.libur && besok.getDay() !== 0 && besok.getDay() !== 6) return ['\uD83C\uDF89', 'Besok libur: ' + ib.nama, 'Malam ini boleh tidur tanpa alarm. Selamat beristirahat.'];
     return ['\uD83C\uDFE0'].concat(PULANG[n % PULANG.length]);
   }
-  /* Notifikasi rehat (hari kerja, >= 17:00): muncul tiap aplikasi dibuka/di-refresh, di layar masuk, saat logout,
-     setelah login, saat jam menyentuh 17:00, saat kembali ke tab >= KEMBALI_MENIT, dan diingatkan tiap PENGINGAT_ULANG_MENIT.
-     Kalimatnya satu per hari (berbeda tiap hari). */
-  var armed = true, lastShown = 0, hiddenAt = 0, gateSince = 0;
+  /* Popup kata-kata (3 sesi: pulang / kerja / leha): muncul tiap aplikasi dibuka/di-refresh, di layar masuk, saat logout,
+     setelah login, saat pindah sesi (08:00, 17:00, 19:00), saat kembali ke tab >= KEMBALI_MENIT, dan diingatkan tiap PENGINGAT_ULANG_MENIT.
+     Tampil 5 detik lalu hilang. Kalimatnya satu per hari per sesi (berbeda tiap hari). */
+  var armed = true, lastShown = 0, hiddenAt = 0, gateSince = 0, lastSesi = '';
   function gate(){
     var b = G('boot'), ld = G('loading'), l = G('loginScreen');
     if(b && !b.classList.contains('off')) return false;      // layar tunggu masih tampil
@@ -8057,8 +8197,7 @@ html[data-theme=light] .wk-chip{color:#0b8a5c}
   function toast(d){
     /* bila layar tunggu / memuat dimulai saat popup sedang tampil, tarik popup segera */
     var tt = G('wkToast'); if(tt && tt.classList.contains('on') && !gate()){ clearTimeout(tt.__h); tt.classList.remove('on'); }
-    if(info(d).libur) return;
-    if(d.getHours() < JAM_SELESAI) return;
+    var ss = sesi(d); if(ss !== lastSesi){ lastSesi = ss; armed = true; }   // pindah sesi -> tampilkan kalimat sesi baru
     var ulang = (window.__wkRemindMs != null ? window.__wkRemindMs : PENGINGAT_ULANG_MENIT * 60000);
     if(!armed && ulang > 0 && lastShown && Date.now() - lastShown >= ulang) armed = true;
     if(!armed || document.hidden) return;
