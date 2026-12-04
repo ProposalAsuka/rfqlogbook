@@ -3134,8 +3134,8 @@ document.addEventListener('click', function(){ document.querySelectorAll('.msel.
 function matchFilters(r, isLog, ignoreNoGo){
   for(var i = 0; i < FILTERS.length; i++){
     var v = $(FILTERS[i].id).value; if(!v) continue;
-    var rv = t(r[FILTERS[i].k]);
-    if(!v.split('\u0001').some(function(s){ return s === '__blank' ? rv === '' : rv === s; })) return false;
+    var rv = t(r[FILTERS[i].k]), rvs = FILTERS[i].k === 'sales' ? spNames(rv) : [rv];
+    if(!v.split('\u0001').some(function(s){ return s === '__blank' ? rv === '' : rvs.indexOf(s) >= 0; })) return false;
   }
   var q = t($('fSearch').value).toLowerCase();
   if(q){
@@ -8302,56 +8302,77 @@ html[data-theme=light] .spc{color:#6d28d9}
 #spMenu .spc2{gap:6px;padding:6px}#spMenu .spc2 input{flex:1;min-width:0;padding:7px 9px;border-radius:8px;border:1px solid var(--line-3);background:var(--card);color:var(--ink);font:inherit;font-size:13px}
 #spMenu .spok{padding:7px 12px;border:0;border-radius:8px;background:var(--accent-fill);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 @media (min-width:801px){
-  html[data-theme] #view-active #tblActive th:nth-child(5){width:124px!important}
+  html[data-theme] #view-active #tblActive th:nth-child(5){width:104px!important}
   html[data-theme] #view-active #tblActive td:nth-child(5){white-space:normal}
 }
+.spw{display:inline-flex;flex-wrap:wrap;gap:4px;max-width:100%;vertical-align:middle}
+.spw.sp-e{cursor:pointer}
+#spMenu .spi .cb{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-right:8px;border-radius:4px;border:1px solid var(--line-3);font-size:11px;line-height:1;flex:none}
+#spMenu .spi.on .cb{background:var(--accent-fill);border-color:var(--accent-fill);color:#fff}
+#spMenu .spi{justify-content:flex-start}
+#spMenu .spc2{display:flex}
+#spMenu .spad{padding:7px 10px;border:1px solid var(--line-3);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+#spMenu .spf{display:flex;justify-content:space-between;gap:8px;padding:6px;border-top:1px solid var(--line);margin-top:4px}
+#spMenu .spf .spd{margin:0;border:0;padding:7px 8px;background:transparent;color:var(--critical);font:inherit;font-size:13px;cursor:pointer;border-radius:8px}
+#spMenu .spf .spd:disabled{opacity:.35;cursor:default}
+.spk{display:flex;flex-wrap:wrap;gap:6px}
+.spk-i{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line-3);border-radius:99px;font-size:13px;cursor:pointer;background:var(--card);color:var(--ink)}
+.spk-i input{margin:0;accent-color:#8b5cf6}
+.spk-i:has(input:checked){border-color:rgba(139,92,246,.6);background:rgba(139,92,246,.14)}
 </style>
 <script>
 /* ===== V 2.1.0 (r10): kolom PIC Sales/MRK — data di sheet "PIC Sales" (SalesPic.gs), Master Database tidak berubah ===== */
 var SP_OPT = ['Tomy', 'Nindi', 'Astom', 'Fristy', 'P. Yani', 'P. Yiyik'];
 S.sales = S.sales || {};
+function spNames(v){ var seen = {}, out = []; String(v == null ? '' : v).split(',').forEach(function(x){ x = t(x).replace(/\s+/g, ' '); if(x && !seen[x.toLowerCase()]){ seen[x.toLowerCase()] = 1; out.push(x); } }); return out; }
+function spJoin(a){ return spNames(a.join(',')).join(', '); }
 function spList(){
   var seen = {}, out = SP_OPT.slice();
   out.forEach(function(v){ seen[v.toLowerCase()] = 1; });
   var extra = [];
-  Object.keys(S.sales || {}).forEach(function(k){ var v = t(S.sales[k]); if(v && !seen[v.toLowerCase()]){ seen[v.toLowerCase()] = 1; extra.push(v); } });
+  Object.keys(S.sales || {}).forEach(function(k){ spNames(S.sales[k]).forEach(function(v){ if(!seen[v.toLowerCase()]){ seen[v.toLowerCase()] = 1; extra.push(v); } }); });
   return out.concat(extra.sort());
 }
 function salesApply(){ (S.rows || []).forEach(function(r){ r.sales = t((S.sales || {})[keyOf(r.title)]); }); }
+function spChips(v){ return spNames(v).map(function(n){ return '<span class="spc">' + esc(n) + '</span>'; }).join(''); }
 function salesCell(p){
   var v = t(p.sales), ed = can('editor');
-  if(v) return '<span class="spc' + (ed ? ' sp-e' : '') + '"' + (ed ? ' data-sp="' + esc(p.key) + '" title="Ubah PIC Sales/MRK"' : '') + '>' + esc(v) + '</span>';
-  return ed ? '<span class="spc sp-add sp-e" data-sp="' + esc(p.key) + '" title="Pilih PIC Sales/MRK">+ Pilih</span>' : '<span class="s">—</span>';
+  if(v) return '<span class="spw' + (ed ? ' sp-e' : '') + '"' + (ed ? ' data-sp="' + esc(p.key) + '" title="Ubah PIC Sales/MRK"' : '') + '>' + spChips(v) + '</span>';
+  return ed ? '<span class="spw sp-e" data-sp="' + esc(p.key) + '" title="Pilih PIC Sales/MRK"><span class="spc sp-add">+ Pilih</span></span>' : '<span class="s">—</span>';
 }
-function salesRO(p){ return t(p.sales) ? '<span class="spc">' + esc(t(p.sales)) + '</span>' : '—'; }
+function salesRO(p){ return t(p.sales) ? '<span class="spw">' + spChips(p.sales) + '</span>' : '—'; }
 function spClose(){ var m = document.getElementById('spMenu'); if(m && m.parentNode) m.parentNode.removeChild(m); }
 function spOpen(el){
   spClose();
   var key = el.dataset.sp, p = projects().filter(function(x){ return x.key === key; })[0]; if(!p) return;
-  var cur = t(p.sales), m = document.createElement('div'); m.id = 'spMenu';
-  m.innerHTML = '<div class="sph">PIC Sales/MRK</div>' +
-    spList().map(function(n, i){ return '<button type="button" class="spi' + (n === cur ? ' on' : '') + '" data-i="' + i + '">' + esc(n) + (n === cur ? '<i>✓</i>' : '') + '</button>'; }).join('') +
-    '<button type="button" class="spi spx" data-x="1">✎ Lainnya (isi sendiri)…</button>' +
-    '<div class="spc2" style="display:none"><input type="text" maxlength="60" placeholder="Nama PIC Sales/MRK"><button type="button" class="spok">Simpan</button></div>' +
-    (cur ? '<button type="button" class="spi spd" data-d="1">Kosongkan</button>' : '');
-  document.body.appendChild(m);
-  var names = spList();
+  var sel = spNames(p.sales), m = document.createElement('div'); m.id = 'spMenu';
+  function has(n){ return sel.some(function(x){ return x.toLowerCase() === n.toLowerCase(); }); }
+  function draw(){
+    var all = spList(); sel.forEach(function(n){ if(!all.some(function(x){ return x.toLowerCase() === n.toLowerCase(); })) all.push(n); });
+    m.innerHTML = '<div class="sph">PIC Sales/MRK · bisa lebih dari 1</div>' +
+      all.map(function(n, i){ return '<button type="button" class="spi' + (has(n) ? ' on' : '') + '" data-i="' + i + '"><span class="cb">' + (has(n) ? '✓' : '') + '</span>' + esc(n) + '</button>'; }).join('') +
+      '<div class="spc2"><input type="text" maxlength="40" placeholder="Nama lain…"><button type="button" class="spad">Tambah</button></div>' +
+      '<div class="spf"><button type="button" class="spd"' + (sel.length ? '' : ' disabled') + '>Kosongkan</button><button type="button" class="spok">Simpan</button></div>';
+    m.dataset.all = JSON.stringify(all);
+    var inp = m.querySelector('input');
+    inp.onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); m.querySelector('.spad').click(); } };
+  }
+  draw(); document.body.appendChild(m);
   m.onclick = function(e){
     var b = e.target.closest('button'); if(!b) return; e.stopPropagation();
-    var done = function(n){ spClose(); spSave(key, p.title, n); };
-    if(b.dataset.i != null) done(names[+b.dataset.i]);
-    else if(b.dataset.d) done('');
-    else if(b.dataset.x){ var c = m.querySelector('.spc2'); c.style.display = 'flex'; b.style.display = 'none'; c.querySelector('input').focus(); }
-    else if(b.classList.contains('spok')){ var v = t(m.querySelector('input').value); if(v) done(v); else m.querySelector('input').focus(); }
+    var all = JSON.parse(m.dataset.all || '[]');
+    if(b.dataset.i != null){ var n = all[+b.dataset.i]; if(has(n)) sel = sel.filter(function(x){ return x.toLowerCase() !== n.toLowerCase(); }); else sel.push(n); draw(); }
+    else if(b.classList.contains('spad')){ var v = spNames(m.querySelector('input').value.replace(/,/g, ' ')); if(v.length && !has(v[0])) sel.push(v[0]); draw(); var i2 = m.querySelector('input'); if(i2) i2.focus(); }
+    else if(b.classList.contains('spd')){ spClose(); spSave(key, p.title, ''); }
+    else if(b.classList.contains('spok')){ var pend = spNames(m.querySelector('input').value.replace(/,/g, ' ')); if(pend.length && !has(pend[0])) sel.push(pend[0]); spClose(); spSave(key, p.title, spJoin(sel)); }
   };
-  m.querySelector('input').onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); m.querySelector('.spok').click(); } };
   var r = el.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
   var x = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)), y = r.bottom + 6;
   if(y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 6);
   m.style.left = x + 'px'; m.style.top = y + 'px';
 }
 function spSave(key, title, name){
-  name = t(name).slice(0, 60);
+  name = spJoin(spNames(name)).slice(0, 60);
   var old = t((S.sales || {})[key]);
   if(name === old) return Promise.resolve();
   if(name) S.sales[key] = name; else delete S.sales[key];
@@ -8381,22 +8402,25 @@ applyData = function(d){
 };
 /* form Input / Edit */
 function salesFormHtml(){
-  return '<div class="field" data-k="sales"><label for="i_sales">PIC Sales/MRK <span class="opt">· bisa isi sendiri</span></label>' +
-    '<select id="i_sales" onchange="salesToggle(true)"><option value="">— pilih —</option>' + spList().map(function(o){ return '<option value="' + esc(o) + '">' + esc(o) + '</option>'; }).join('') + '<option value="' + CUSTOM + '">✎ Lainnya (isi sendiri)…</option></select>' +
-    '<input type="text" id="i_sales_c" class="custom" maxlength="60" placeholder="Ketik nama PIC Sales/MRK…" style="display:none;margin-top:6px">' +
+  return '<div class="field" data-k="sales"><label>PIC Sales/MRK <span class="opt">· bisa lebih dari 1</span></label>' +
+    '<div id="i_sales" class="spk">' + spList().map(function(o){ return '<label class="spk-i"><input type="checkbox" value="' + esc(o) + '"><span>' + esc(o) + '</span></label>'; }).join('') + '</div>' +
+    '<input type="text" id="i_sales_c" class="custom" maxlength="40" placeholder="Nama lain (pisahkan dengan koma)…" style="margin-top:6px">' +
     '<div class="help">Tim Sales/MRK yang menerima info pertama dan men-TL RFQ ini (PIC Department di atas = tim yang mengerjakan proposal).</div></div>';
 }
-function salesToggle(focus){ var on = $('i_sales').value === CUSTOM, c = $('i_sales_c'); c.style.display = on ? '' : 'none'; if(on && focus) c.focus(); }
 function fillSales(key){
-  var el = $('i_sales'); if(!el) return;
-  var v = t((S.sales || {})[key]), opt = Array.prototype.filter.call(el.options, function(o){ return o.value !== CUSTOM && o.value && o.value.toLowerCase() === v.toLowerCase(); })[0];
-  if(opt) el.value = opt.value; else if(v){ el.value = CUSTOM; $('i_sales_c').value = v; } else { el.value = ''; $('i_sales_c').value = ''; }
-  salesToggle(false);
+  var w = $('i_sales'); if(!w) return;
+  var names = spNames((S.sales || {})[key]), left = names.slice();
+  Array.prototype.forEach.call(w.querySelectorAll('input'), function(c){
+    var k = names.map(function(n){ return n.toLowerCase(); }).indexOf(c.value.toLowerCase());
+    c.checked = k >= 0; if(k >= 0) left = left.filter(function(n){ return n.toLowerCase() !== c.value.toLowerCase(); });
+  });
+  $('i_sales_c').value = left.join(', ');
 }
 function salesFromForm(title){
-  var el = $('i_sales'); if(!el) return Promise.resolve();
-  var name = el.value === CUSTOM ? t($('i_sales_c').value) : t(el.value), key = keyOf(title);
-  if(!key || name === t((S.sales || {})[key])) return Promise.resolve();
+  var w = $('i_sales'); if(!w) return Promise.resolve();
+  var picked = Array.prototype.filter.call(w.querySelectorAll('input'), function(c){ return c.checked; }).map(function(c){ return c.value; });
+  var name = spJoin(picked.concat(spNames($('i_sales_c').value))), key = keyOf(title);
+  if(!key || name === spJoin(spNames((S.sales || {})[key]))) return Promise.resolve();
   return spSave(key, title, name);
 }
 document.addEventListener('click', function(e){
