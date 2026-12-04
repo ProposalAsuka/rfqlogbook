@@ -2716,6 +2716,7 @@ html[data-theme=light] .lg2-logo .lg2-badge{
     <div class="fgrid">
       <div class="ff"><label>Category</label><select id="fCategory" class="fsel" onchange="render()"></select></div>
       <div class="ff"><label>PIC</label><select id="fPic" class="fsel" onchange="render()"></select></div>
+      <div class="ff"><label>PIC Sales/MRK</label><select id="fSales" class="fsel" onchange="render()"></select></div>
       <div class="ff"><label>Decision</label><select id="fDecision" class="fsel" onchange="render()"></select></div>
       <div class="ff"><label>Status</label><select id="fStatus" class="fsel" onchange="render()"></select></div>
       <div class="ff"><label>Client Type</label><select id="fClientType" class="fsel" onchange="render()"></select></div>
@@ -3064,7 +3065,8 @@ var FILTERS = [
   {id: 'fPic', k: 'pic', all: 'Semua PIC'},
   {id: 'fDecision', k: 'decision', all: 'Semua decision'},
   {id: 'fStatus', k: 'status', all: 'Semua status'},
-  {id: 'fClientType', k: 'clientType', all: 'Semua client type'}
+  {id: 'fClientType', k: 'clientType', all: 'Semua client type'},
+  {id: 'fSales', k: 'sales', all: 'Semua PIC Sales/MRK'}
 ];
 function buildFilterOptions(){
   initMsel();
@@ -3137,7 +3139,7 @@ function matchFilters(r, isLog, ignoreNoGo){
   }
   var q = t($('fSearch').value).toLowerCase();
   if(q){
-    var hay = [r.title, r.client, r.remark, r.status, r.pic, r.by, who(r.by)].join(' ').toLowerCase();
+    var hay = [r.title, r.client, r.remark, r.status, r.pic, r.sales, r.by, who(r.by)].join(' ').toLowerCase();
     if(q.split(/\s+/).some(function(w){ return hay.indexOf(w) < 0; })) return false;
   }
   var f = $('fFrom').value, to = $('fTo').value, d = isLog ? (r.ts || '').slice(0,10) : (r.received || '').slice(0,10);
@@ -3438,7 +3440,7 @@ function renderSide(all){
    ================================================================== */
 function render(){
   var nf = 0;
-  ['fCategory','fPic','fDecision','fStatus','fClientType','fUrgency'].forEach(function(id){ var on = !!$(id).value && $(id).style.display !== 'none'; $(id).classList.toggle('on', on); if(on) nf++; if($(id)._sel) syncMsel(id); });
+  ['fCategory','fPic','fSales','fDecision','fStatus','fClientType','fUrgency'].forEach(function(id){ var on = !!$(id).value && $(id).style.display !== 'none'; $(id).classList.toggle('on', on); if(on) nf++; if($(id)._sel) syncMsel(id); });
   if($('fNoGo').checked) nf++;
   if(S.rq && S.rq !== 'all') nf++;
   $('filtCount').textContent = nf ? String(nf) : '';
@@ -3791,7 +3793,7 @@ function renderActive(all){
   var navLbl = {'': isAllMode() ? 'All RFQ' : 'RFQ Aktif', 'THIS WEEK': 'Deadline Minggu Ini', 'OVERDUE': 'Overdue', 'Selesai': 'Submitted', 'LATER': 'RFQ Aktif · Later'};
   $('pageTitle').textContent = navLbl[$('fUrgency').value] || (isAllMode() ? 'All RFQ' : 'RFQ Aktif');
   var cols = [
-    {k: '_no', l: 'No'}, {k: 'received', l: 'Received'}, {k: 'title', l: 'RFQ / Project'}, {k: 'client', l: 'Client · PIC'},
+    {k: '_no', l: 'No'}, {k: 'received', l: 'Received'}, {k: 'title', l: 'RFQ / Project'}, {k: 'client', l: 'Client · PIC'}, {k: 'sales', l: 'PIC Sales/MRK'},
     {k: 'category', l: 'Category'},
     {k: 'submission', l: 'Target Submit'}, {k: 'decision', l: 'Decision · Status'},
     {k: 'remark', l: 'Remark · Update', ns: 1}
@@ -3809,11 +3811,12 @@ function renderActive(all){
       '<td class="nowrap">' + esc(fmtS(p.received)) + '</td>' +
       '<td class="ttl"><a class="lnk" data-k="' + esc(p.key) + '" title="' + esc(t(p.title)) + '">' + esc(t(p.title)) + '</a>' + (function(){ var tc = tenderCell(p, true); return tc === '<span class="s">—</span>' ? '' : '<div class="tdr">' + tc + '</div>'; })() + '</td>' +
       '<td>' + esc(p.client) + '<div class="s">' + esc(p.clientType) + (t(p.pic) ? ' · PIC ' + picChip(p.pic) : '') + '</div></td>' +
+      '<td class="sp">' + salesCell(p) + '</td>' +
       '<td>' + esc(p.category) + '</td>' +
       '<td class="sub"><div class="sd nowrap">' + esc(isDate(p.submission) ? fmtS(p.submission) : p.submission) + '</div>' + (t(p.subTime) ? '<div class="s">' + esc(p.subTime) + ' WIB</div>' : '') + '<div class="sw">' + (p.daysTxt && p.daysTxt !== 'ASAP' ? '<span class="dtx">' + esc(p.daysTxt) + '</span>' : '') + (p.urg ? urgBadge(p.urg) : '') + '</div></td>' +
       '<td>' + decBadge(p.decision) + decNote(dc) + (t(p.status) ? '<div class="s" style="margin-top:3px">' + esc(p.status) + '</div>' : '') + '</td>' +
       '<td><div style="width:150px"><div class="remark" title="' + esc(p.remark) + '">' + esc(p.remark) + '</div><div class="s">' + esc(fmtTs(p.ts)) + ' · ' + p.history.length + ' log</div></div></td></tr>';
-  }).join('') : '<tr><td colspan="8" class="empty">Tidak ada data sesuai filter.</td></tr>') + '</tbody>';
+  }).join('') : '<tr><td colspan="9" class="empty">Tidak ada data sesuai filter.</td></tr>') + '</tbody>';
   $('tblActive').innerHTML = html;
   bindSort('tblActive', S.sortA);
   markSortMode();
@@ -3835,9 +3838,10 @@ function renderActive(all){
         '<div><span>Sisa waktu</span><b>' + esc(p.daysTxt) + '</b></div>' +
         '<div><span>Received</span><b>' + esc(fmtS(p.received)) + '</b></div>' +
         '<div><span>PIC</span><b>' + (picChip(p.pic) || '—') + '</b></div>' +
+        '<div><span>PIC Sales/MRK</span><b>' + salesRO(p) + '</b></div>' +
       '</div>' +
       '<div class="rc-tags">' + decBadge(p.decision) + (t(p.status) ? '<span class="pill">' + esc(t(p.status)) + '</span>' : '') + (dc && dc.cls ? '<span class="dn-chip">↻ ' + (dc.age === 0 ? 'hari ini' : dc.age + ' hari lalu') + '</span>' : '') +
-        (t(p.category) ? '<span class="pill">' + esc(t(p.category)) + '</span>' : '') + '</div>' +
+        (t(p.category) ? '<span class="pill">' + esc(t(p.category)) + '</span>' : '') + (t(p.sales) ? '<span class="spc">Sales: ' + esc(t(p.sales)) + '</span>' : '') + '</div>' +
       (t(p.remark) ? '<div class="rc-rm">' + esc(p.remark) + '</div>' : '') +
       '<div class="rc-tn">' + tenderCell(p) + '</div></div>';
   }).join('') + (rows.length > CMAX ? '<div class="rc-more">Menampilkan ' + CMAX + ' dari ' + rows.length + ' — persempit dengan Cari / Filter.</div>' : '')
@@ -4332,7 +4336,7 @@ function openDetail(k){
   $('dTitle').textContent = p.title;
   $('dSub').innerHTML = esc(p.client) + ' · dibuat ' + esc(fmtTs(p.created)) + ' · ' + p.history.length + ' entri log';
   var info = [['Decision', decBadge(p.decision)], ['Status', esc(p.status) || '—'], ['Deadline', esc(fmtD(p.submission)) + (t(p.subTime) ? ' · ' + esc(p.subTime) + ' WIB' : '') + ' ' + urgBadge(p.urg)],
-    ['PIC Department', picChip(p.pic) || '—'], ['RFQ Category', esc(p.category)], ['Client Type', esc(p.clientType)],
+    ['PIC Department', picChip(p.pic) || '—'], ['PIC Sales/MRK', salesCell(p)], ['RFQ Category', esc(p.category)], ['Client Type', esc(p.clientType)],
     ['Date Received', esc(fmtD(p.received))], ['Client Document', esc(p.doc)], ['Requirement', esc(p.requirement)]];
   var h = '<div class="info-grid">' + info.map(function(x){ return '<div><div class="k">' + x[0] + '</div><div class="v">' + x[1] + '</div></div>'; }).join('') + '</div>';
   h += '<div class="notice info" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>Tender.asuka:</b> ' + tenderCell(p, true) + '</div>';
@@ -4405,6 +4409,7 @@ function buildForm(){
     if(!f.combo) return;
     $('i_' + f.k).onchange = function(){ toggleCustom(f.k, true); };
   });
+  try{ $('frm').querySelector('[data-k="pic"]').insertAdjacentHTML('afterend', salesFormHtml()); }catch(e){}
   $('i_submission_m').onchange = function(){ deadlineMode(this.value, true); };
   $('i_title').onchange = function(){ if(FORM.mode === 'new') checkExisting(); };
   $('frm').insertAdjacentHTML('beforeend',
@@ -4417,6 +4422,7 @@ function buildForm(){
 function fillTender(key){
   var L = (S.tenders || {})[key] || {};
   $('i_tdUrl').value = L.url || '';
+  fillSales(key);
 }
 function tenderUrlOf(u){ u = t(u); return /^\d+$/.test(u) ? TENDER_BASE + '/tender/' + u + '/tasks' : u; }
 function toggleCustom(k, focus){
@@ -4526,6 +4532,7 @@ function saveForm(){
     if(!job) return d;
     return job.catch(function(e){ toast('Entri tersimpan, tetapi link tender gagal: ' + e.message, true); return d; });
   });
+  p = p.then(function(d){ return salesFromForm(v.title).then(function(){ return d; }); });
   $('btnSave').disabled = true; $('btnSave').dataset.t = $('btnSave').textContent; $('btnSave').innerHTML = '<span class="bspin"></span>Menyimpan…'; $('mForm').querySelector('.modal').classList.add('saving'); loading(true, 'Menyimpan…');
   p.then(function(d){
     applyData(d); S.lastLoad = Date.now(); closeModal('mForm');
@@ -4870,8 +4877,8 @@ function rptPrint(){
 function closeReport(){ document.body.classList.remove('rpt-on'); $('rptWrap').innerHTML = ''; RPT = null; if(S._wkBack){ S._wkBack = false; resetFilters(); setView('dash'); } }
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && document.body.classList.contains('rpt-on')) closeReport(); });
 function exportActive(){
-  exportRows('RFQ_Aktif', ['RFQ / Project Title','Client Name','RFQ Decision','PIC','RFQ Category','Status','Proposal Submission Date','Jam Submit','Days Remaining','Remarks','Last Update','Remark/Note','Client Type','Proposal Requirement','Date Received'],
-    (S._active || []).map(function(p){ return [t(p.title), p.client, p.decision, p.pic, t(p.category), t(p.status), p.submission, p.subTime, p.days != null ? p.days : p.daysTxt, p.urg, fmtTs(p.ts), p.remark, p.clientType, p.requirement, p.received]; }));
+  exportRows('RFQ_Aktif', ['RFQ / Project Title','Client Name','RFQ Decision','PIC','PIC Sales/MRK','RFQ Category','Status','Proposal Submission Date','Jam Submit','Days Remaining','Remarks','Last Update','Remark/Note','Client Type','Proposal Requirement','Date Received'],
+    (S._active || []).map(function(p){ return [t(p.title), p.client, p.decision, p.pic, t(p.sales), t(p.category), t(p.status), p.submission, p.subTime, p.days != null ? p.days : p.daysTxt, p.urg, fmtTs(p.ts), p.remark, p.clientType, p.requirement, p.received]; }));
 }
 function exportLog(){
   exportRows('Logbook', ['Timestamp','Client Name','Date Received','RFQ / Project Title','RFQ Category','Client Document Received','Client Type','Proposal Submission Date','Jam Submit','Proposal Requirement','PIC Department','RFQ Decision','Status','Remark/Note','Input By'],
@@ -6830,7 +6837,7 @@ html[data-theme=light] .ss-menu{box-shadow:0 12px 28px rgba(15,23,42,.16)}
   html[data-theme=light] #tblActive tbody tr:hover td.ttl a.lnk{color:#4f46e5!important}
   html[data-theme] #tblActive td .s{font-size:12px!important;line-height:1.45}
   html[data-theme] #tblActive td:nth-child(4){min-width:220px!important;max-width:300px}
-  html[data-theme] #tblActive td:nth-child(6){min-width:128px}
+  html[data-theme] #tblActive td:nth-child(7){min-width:128px}
   html[data-theme] #tblActive th:last-child,html[data-theme] #tblActive td:last-child{width:auto!important;max-width:none!important;min-width:240px!important}
   html[data-theme] #tblActive td:last-child>div{width:auto!important;max-width:380px}
   html[data-theme] #tblActive td:last-child .remark{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important;max-width:none!important;font-size:13px!important;color:var(--sd2-ink)!important;margin-bottom:3px}
@@ -6842,7 +6849,7 @@ html[data-theme=light] .ss-menu{box-shadow:0 12px 28px rgba(15,23,42,.16)}
   html[data-theme] #view-active #tblActive td.ttl{min-width:170px!important;max-width:250px!important}
   html[data-theme] #view-active #tblActive td:nth-child(4){min-width:165px!important}
   html[data-theme] #view-active #tblActive th:last-child,html[data-theme] #view-active #tblActive td:last-child{min-width:165px!important}
-  html[data-theme] #view-active #tblActive td:nth-child(6){min-width:110px!important}
+  html[data-theme] #view-active #tblActive td:nth-child(7){min-width:110px!important}
   html[data-theme] #view-active #tblActive .cl2 .kc-av{width:24px;height:24px;border-radius:7px}
 }
 @container tw (max-width:1099px){
@@ -6853,7 +6860,8 @@ html[data-theme=light] .ss-menu{box-shadow:0 12px 28px rgba(15,23,42,.16)}
   html[data-theme] #view-active #tblActive th:last-child,html[data-theme] #view-active #tblActive td:last-child{min-width:140px!important}
 }
 @container tw (max-width:999px){ html[data-theme] #view-active #tblActive th:nth-child(2),html[data-theme] #view-active #tblActive td:nth-child(2){display:none} }
-@container tw (max-width:940px){ html[data-theme] #view-active #tblActive th:nth-child(5),html[data-theme] #view-active #tblActive td:nth-child(5){display:none} html[data-theme] #view-active #tblActive td:nth-child(4){min-width:130px!important} html[data-theme] #view-active #tblActive th:last-child,html[data-theme] #view-active #tblActive td:last-child{min-width:130px!important} }
+@container tw (max-width:1199px){ html[data-theme] #view-active #tblActive th:nth-child(6),html[data-theme] #view-active #tblActive td:nth-child(6){display:none} }
+@container tw (max-width:940px){ html[data-theme] #view-active #tblActive td:nth-child(4){min-width:130px!important} html[data-theme] #view-active #tblActive th:last-child,html[data-theme] #view-active #tblActive td:last-child{min-width:130px!important} }
 #tblActive .cl2{display:flex;align-items:flex-start;gap:10px}
 #tblActive .cl2 .kc-av{margin-top:1px;width:28px;height:28px;border-radius:8px;font-size:10.5px}
 #tblActive .cl2 .cn{font-weight:600;color:var(--sd2-ink)}
@@ -7303,8 +7311,8 @@ body:not([data-view="active"]) .opdock #sortW,body:not([data-view="active"]) .op
       tr.dataset.k = p.key;
       var a = tr.querySelector('a.lnk'); if(a) a.onclick = null;   /* satu jalur: penangan baris */
       var c = tr.children[3]; if(c && !c.querySelector('.cl2')){ var s = c.querySelector('.s'); c.innerHTML = '<div class="cl2"><span class="kc-av' + (ini(p.client).length > 2 ? ' n3' : '') + '" style="--h:' + hue(p.client) + '">' + E(ini(p.client)) + '</span><div><div class="cn">' + E(T(p.client)) + '</div>' + (s ? s.outerHTML : '') + '</div></div>'; }
-      var k = tr.children[4]; if(k && T(p.category) && !k.querySelector('.cat2')) k.innerHTML = '<span class="cat2">' + E(T(p.category)) + '</span>';
-      var lg = tr.children[7] && tr.children[7].querySelector('.s'); if(lg && !lg.querySelector('.lg')) lg.innerHTML = lg.innerHTML.replace(/(\d+) log\s*$/, '<span class="lg">$1 log</span>');
+      var k = tr.children[5]; if(k && T(p.category) && !k.querySelector('.cat2')) k.innerHTML = '<span class="cat2">' + E(T(p.category)) + '</span>';
+      var lg = tr.children[8] && tr.children[8].querySelector('.s'); if(lg && !lg.querySelector('.lg')) lg.innerHTML = lg.innerHTML.replace(/(\d+) log\s*$/, '<span class="lg">$1 log</span>');
     });
   }
   wrap('renderActive', decor);
@@ -8265,15 +8273,15 @@ html[data-theme=light] .wk-chip{color:#0b8a5c}
   html[data-theme] #view-active #tblActive{table-layout:fixed!important;width:100%!important;min-width:960px}
   html[data-theme] #view-active #tblActive th:nth-child(1){width:46px!important}
   html[data-theme] #view-active #tblActive th:nth-child(2){width:92px!important}
-  html[data-theme] #view-active #tblActive th:nth-child(3){width:19%!important}
-  html[data-theme] #view-active #tblActive th:nth-child(4){width:15%!important}
-  html[data-theme] #view-active #tblActive th:nth-child(5){width:94px!important}
-  html[data-theme] #view-active #tblActive th:nth-child(6){width:142px!important}
-  html[data-theme] #view-active #tblActive th:nth-child(7){width:158px!important}
+  html[data-theme] #view-active #tblActive th:nth-child(3){width:17%!important}
+  html[data-theme] #view-active #tblActive th:nth-child(4){width:14%!important}
+  html[data-theme] #view-active #tblActive th:nth-child(6){width:94px!important}
+  html[data-theme] #view-active #tblActive th:nth-child(7){width:142px!important}
+  html[data-theme] #view-active #tblActive th:nth-child(8){width:158px!important}
   html[data-theme] #view-active #tblActive th:last-child{width:auto!important}
   html[data-theme] #view-active #tblActive th{padding:9px 9px!important}
   html[data-theme] #view-active #tblActive td{padding:10px 9px!important;overflow-wrap:anywhere}
-  html[data-theme] #view-active #tblActive td.ttl,html[data-theme] #view-active #tblActive td:nth-child(4),html[data-theme] #view-active #tblActive td:nth-child(6),html[data-theme] #view-active #tblActive td:last-child{min-width:0!important;max-width:none!important}
+  html[data-theme] #view-active #tblActive td.ttl,html[data-theme] #view-active #tblActive td:nth-child(4),html[data-theme] #view-active #tblActive td:nth-child(7),html[data-theme] #view-active #tblActive td:last-child{min-width:0!important;max-width:none!important}
   html[data-theme] #view-active #tblActive td.ttl a.lnk:after{content:"\00a0\2197"!important;white-space:nowrap}
   html[data-theme] #view-active #tblActive td.ttl .tdr{margin-top:5px!important}
   html[data-theme] #view-active #tblActive td.sub .sw{margin-top:4px!important}
@@ -8281,6 +8289,125 @@ html[data-theme=light] .wk-chip{color:#0b8a5c}
   html[data-theme] #view-active #tblActive td:last-child .remark{-webkit-line-clamp:3!important;margin-bottom:2px!important}
 }
 </style>
+<style id="v210-sales">
+.spc{display:inline-block;max-width:100%;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;background:rgba(139,92,246,.14);color:#8b5cf6;border:1px solid rgba(139,92,246,.32)}
+html[data-theme=light] .spc{color:#6d28d9}
+.spc.sp-e{cursor:pointer}.spc.sp-e:hover{filter:brightness(1.15);border-color:rgba(139,92,246,.6)}
+.spc.sp-add{background:transparent;color:var(--ink-3);border:1px dashed var(--line-3);font-weight:500}
+#spMenu{position:fixed;z-index:99999;min-width:190px;max-width:260px;padding:6px;border-radius:12px;background:var(--surface-2,var(--card));border:1px solid var(--line-3);box-shadow:0 18px 40px -12px rgba(0,0,0,.55);font-family:var(--font)}
+#spMenu .sph{padding:6px 10px 4px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+#spMenu .spi{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;text-align:left;cursor:pointer}
+#spMenu .spi:hover{background:var(--accent-soft)}#spMenu .spi.on{font-weight:700;color:var(--accent)}
+#spMenu .spx{color:var(--ink-2)}#spMenu .spd{color:var(--critical);border-top:1px solid var(--line);border-radius:0 0 8px 8px;margin-top:4px}
+#spMenu .spc2{gap:6px;padding:6px}#spMenu .spc2 input{flex:1;min-width:0;padding:7px 9px;border-radius:8px;border:1px solid var(--line-3);background:var(--card);color:var(--ink);font:inherit;font-size:13px}
+#spMenu .spok{padding:7px 12px;border:0;border-radius:8px;background:var(--accent-fill);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+@media (min-width:801px){
+  html[data-theme] #view-active #tblActive th:nth-child(5){width:124px!important}
+  html[data-theme] #view-active #tblActive td:nth-child(5){white-space:normal}
+}
+</style>
+<script>
+/* ===== V 2.1.0 (r10): kolom PIC Sales/MRK — data di sheet "PIC Sales" (SalesPic.gs), Master Database tidak berubah ===== */
+var SP_OPT = ['Tomy', 'Nindi', 'Astom', 'Fristy', 'P. Yani', 'P. Yiyik'];
+S.sales = S.sales || {};
+function spList(){
+  var seen = {}, out = SP_OPT.slice();
+  out.forEach(function(v){ seen[v.toLowerCase()] = 1; });
+  var extra = [];
+  Object.keys(S.sales || {}).forEach(function(k){ var v = t(S.sales[k]); if(v && !seen[v.toLowerCase()]){ seen[v.toLowerCase()] = 1; extra.push(v); } });
+  return out.concat(extra.sort());
+}
+function salesApply(){ (S.rows || []).forEach(function(r){ r.sales = t((S.sales || {})[keyOf(r.title)]); }); }
+function salesCell(p){
+  var v = t(p.sales), ed = can('editor');
+  if(v) return '<span class="spc' + (ed ? ' sp-e' : '') + '"' + (ed ? ' data-sp="' + esc(p.key) + '" title="Ubah PIC Sales/MRK"' : '') + '>' + esc(v) + '</span>';
+  return ed ? '<span class="spc sp-add sp-e" data-sp="' + esc(p.key) + '" title="Pilih PIC Sales/MRK">+ Pilih</span>' : '<span class="s">—</span>';
+}
+function salesRO(p){ return t(p.sales) ? '<span class="spc">' + esc(t(p.sales)) + '</span>' : '—'; }
+function spClose(){ var m = document.getElementById('spMenu'); if(m && m.parentNode) m.parentNode.removeChild(m); }
+function spOpen(el){
+  spClose();
+  var key = el.dataset.sp, p = projects().filter(function(x){ return x.key === key; })[0]; if(!p) return;
+  var cur = t(p.sales), m = document.createElement('div'); m.id = 'spMenu';
+  m.innerHTML = '<div class="sph">PIC Sales/MRK</div>' +
+    spList().map(function(n, i){ return '<button type="button" class="spi' + (n === cur ? ' on' : '') + '" data-i="' + i + '">' + esc(n) + (n === cur ? '<i>✓</i>' : '') + '</button>'; }).join('') +
+    '<button type="button" class="spi spx" data-x="1">✎ Lainnya (isi sendiri)…</button>' +
+    '<div class="spc2" style="display:none"><input type="text" maxlength="60" placeholder="Nama PIC Sales/MRK"><button type="button" class="spok">Simpan</button></div>' +
+    (cur ? '<button type="button" class="spi spd" data-d="1">Kosongkan</button>' : '');
+  document.body.appendChild(m);
+  var names = spList();
+  m.onclick = function(e){
+    var b = e.target.closest('button'); if(!b) return; e.stopPropagation();
+    var done = function(n){ spClose(); spSave(key, p.title, n); };
+    if(b.dataset.i != null) done(names[+b.dataset.i]);
+    else if(b.dataset.d) done('');
+    else if(b.dataset.x){ var c = m.querySelector('.spc2'); c.style.display = 'flex'; b.style.display = 'none'; c.querySelector('input').focus(); }
+    else if(b.classList.contains('spok')){ var v = t(m.querySelector('input').value); if(v) done(v); else m.querySelector('input').focus(); }
+  };
+  m.querySelector('input').onkeydown = function(e){ if(e.key === 'Enter'){ e.preventDefault(); m.querySelector('.spok').click(); } };
+  var r = el.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
+  var x = Math.max(8, Math.min(r.left, window.innerWidth - w - 8)), y = r.bottom + 6;
+  if(y + h > window.innerHeight - 8) y = Math.max(8, r.top - h - 6);
+  m.style.left = x + 'px'; m.style.top = y + 'px';
+}
+function spSave(key, title, name){
+  name = t(name).slice(0, 60);
+  var old = t((S.sales || {})[key]);
+  if(name === old) return Promise.resolve();
+  if(name) S.sales[key] = name; else delete S.sales[key];
+  salesApply(); S.options.sales = spList(); try{ buildFilterOptions(); }catch(e){} render();
+  var dOpen = document.getElementById('mDetail') && document.getElementById('mDetail').classList.contains('open');
+  if(dOpen) try{ openDetail(key); }catch(e){}
+  return api('setSalesPic', key, title, name).then(function(){ toast(name ? 'PIC Sales/MRK: ' + name + ' ✓' : 'PIC Sales/MRK dikosongkan ✓'); })
+    .catch(function(e){
+      if(old) S.sales[key] = old; else delete S.sales[key];
+      salesApply(); S.options.sales = spList(); try{ buildFilterOptions(); }catch(x){} render();
+      if(dOpen) try{ openDetail(key); }catch(x){}
+      if(!e || !e.handled) toast(/tidak dikenal/i.test(String(e && e.message)) ? 'PIC Sales/MRK belum aktif di server — pasang SalesPic.gs lalu Versi baru.' : 'Gagal menyimpan PIC Sales/MRK: ' + (e && e.message || e), true);
+    });
+}
+function loadSales(){
+  return api('listSalesPic').then(function(m){
+    S.sales = (m && typeof m === 'object' && !Array.isArray(m)) ? m : {}; S.salesMissing = false;
+    salesApply(); S.options.sales = spList(); try{ buildFilterOptions(); }catch(e){} render();
+  }).catch(function(){ S.salesMissing = true; });
+}
+var _adSales = applyData;
+applyData = function(d){
+  d = d || {}; d.options = d.options || {}; d.options.sales = spList();
+  (d.rows || []).forEach(function(r){ r.sales = t((S.sales || {})[keyOf(r.title)]); });
+  _adSales(d);
+  try{ loadSales(); }catch(e){}
+};
+/* form Input / Edit */
+function salesFormHtml(){
+  return '<div class="field" data-k="sales"><label for="i_sales">PIC Sales/MRK <span class="opt">· bisa isi sendiri</span></label>' +
+    '<select id="i_sales" onchange="salesToggle(true)"><option value="">— pilih —</option>' + spList().map(function(o){ return '<option value="' + esc(o) + '">' + esc(o) + '</option>'; }).join('') + '<option value="' + CUSTOM + '">✎ Lainnya (isi sendiri)…</option></select>' +
+    '<input type="text" id="i_sales_c" class="custom" maxlength="60" placeholder="Ketik nama PIC Sales/MRK…" style="display:none;margin-top:6px">' +
+    '<div class="help">Tim Sales/MRK yang menerima info pertama dan men-TL RFQ ini (PIC Department di atas = tim yang mengerjakan proposal).</div></div>';
+}
+function salesToggle(focus){ var on = $('i_sales').value === CUSTOM, c = $('i_sales_c'); c.style.display = on ? '' : 'none'; if(on && focus) c.focus(); }
+function fillSales(key){
+  var el = $('i_sales'); if(!el) return;
+  var v = t((S.sales || {})[key]), opt = Array.prototype.filter.call(el.options, function(o){ return o.value !== CUSTOM && o.value && o.value.toLowerCase() === v.toLowerCase(); })[0];
+  if(opt) el.value = opt.value; else if(v){ el.value = CUSTOM; $('i_sales_c').value = v; } else { el.value = ''; $('i_sales_c').value = ''; }
+  salesToggle(false);
+}
+function salesFromForm(title){
+  var el = $('i_sales'); if(!el) return Promise.resolve();
+  var name = el.value === CUSTOM ? t($('i_sales_c').value) : t(el.value), key = keyOf(title);
+  if(!key || name === t((S.sales || {})[key])) return Promise.resolve();
+  return spSave(key, title, name);
+}
+document.addEventListener('click', function(e){
+  var el = e.target.closest && e.target.closest('[data-sp]');
+  if(el){ e.stopPropagation(); e.preventDefault(); spOpen(el); return; }
+  if(!e.target.closest || !e.target.closest('#spMenu')) spClose();
+}, true);
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') spClose(); });
+window.addEventListener('scroll', spClose, true);
+
+</script>
 <!-- ===== V 2.1.0: Timeline Tender (Menu > Simulasi Timeline Proposal) ===== -->
 <style id="v208-tl">
 #tlFrame{width:100%;display:block;border:0;min-height:640px;background:transparent}
