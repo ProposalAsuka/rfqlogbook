@@ -2454,6 +2454,7 @@ html[data-theme=light] .lg2-logo .lg2-badge{
       <button data-view="active" data-urg="OVERDUE"><span class="ic" style="--ic:#f43f5e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6v5.2M12 16.3h.01"/></svg></span><span class="lb">Overdue</span><span class="ct red" id="ctOver">0</span></button>
       <button data-view="active" data-urg="Selesai"><span class="ic" style="--ic:#22c55e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.2"/></svg></span><span class="lb">Submitted</span><span class="ct" id="ctSub">0</span></button>
       <button data-view="active" data-urg="" data-need="1"><span class="ic" style="--ic:#818cf8"><svg viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9 4.5h6v2.6H9zM9 13.2l2 2 4-4.2"/></svg></span><span class="lb">Go Belum di Tender</span><span class="ct" id="ctNeedT"></span></button>
+      <button data-view="active" data-urg="" data-fokus="1"><span class="ic" style="--ic:#f5a524"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></span><span class="lb">Fokus Saya</span><span class="ct" id="ctFokus"></span></button>
       </div><div class="nav-lbl">Menu</div><div class="grp">
       <button data-view="cal" data-urg=""><span class="ic" style="--ic:#f472b6"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="lb">Kalender Kegiatan</span><span class="ct" id="ctCal" style="display:none" title="Agenda 7 hari ke depan"></span></button>
       <button data-view="log" data-urg=""><span class="ic" style="--ic:#a78bfa"><svg viewBox="0 0 24 24"><path d="M5.5 4.5h10.5a2.5 2.5 0 0 1 2.5 2.5v13H8a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M5.5 17.5A2.5 2.5 0 0 1 8 15h10.5"/></svg></span><span class="lb">Log Book</span><span class="ct" id="ctLog">0</span></button>
@@ -2563,7 +2564,7 @@ html[data-theme=light] .lg2-logo .lg2-badge{
         <div class="wcard hero-rem ag-rem empty" id="agRemBox"><div class="rem-bar"><div class="rem-main" onclick="toggleAgRem(event)" title="Lihat kegiatan terdekat"><span class="bell">📅<i id="agRemBadge">0</i></span><span class="rt1"><em>REMINDER</em><span class="rt-long"> · kegiatan 7 hari ke depan</span><span class="rt-short">Kegiatan</span></span></div><button class="car" id="agRemCar" onclick="toggleAgRem(event)" title="Lihat ringkas">▾</button></div><div class="rem" id="agWRem"></div></div>
       </div>
       <div class="dec-row" id="decRow">
-        <span class="dn-leg" id="decLeg" style="display:none"></span><button class="btn sm tneed on" id="btnOpenOnly" onclick="S.openOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏳ Belum submit ✕</button><button class="btn sm tneed on" id="btnRem" onclick="S.remOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏰ ASAP + overdue s.d. H-2 ✕</button><button class="btn sm tneed" id="btnNeedT" onclick="toggleNeedTender()" title="Project berstatus Go yang belum dihubungkan ke tender.asuka" style="display:none">⚠ Go belum di tender <b id="tnCnt">0</b></button>
+        <span class="dn-leg" id="decLeg" style="display:none"></span><button class="btn sm tneed on" id="btnOpenOnly" onclick="S.openOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏳ Belum submit ✕</button><button class="btn sm tneed on" id="btnFokusOnly" onclick="S.fokusOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">★ Fokus Saya ✕</button><button class="btn sm tneed on" id="btnRem" onclick="S.remOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏰ ASAP + overdue s.d. H-2 ✕</button><button class="btn sm tneed" id="btnNeedT" onclick="toggleNeedTender()" title="Project berstatus Go yang belum dihubungkan ke tender.asuka" style="display:none">⚠ Go belum di tender <b id="tnCnt">0</b></button>
         <span class="tsp"></span>
         <button class="btn sm" id="btnResetMini" onclick="resetFilters()" style="display:none" title="Hapus semua filter">↺ Atur ulang filter</button>
       </div>
@@ -3159,6 +3160,7 @@ function matchFilters(r, isLog, ignoreNoGo){
     var u = $('fUrgency').value; if(u && r.urg !== u) return false;
     if(S.needTender && (t(r.decision) !== 'Go' || tenderOf(r) || !tenderEligible(r))) return false;
     if(S.openOnly && r.urg === 'Selesai') return false;
+    if(S.fokusOnly && !fkOn(r)) return false;
     if(S.remOnly && !(isAsap(r) || r.urg === 'OVERDUE' || (r.days != null && isDate(r.submission) && r.days <= 2))) return false;
   }
   return true;
@@ -3167,7 +3169,7 @@ function clearFilters(){ /* bersihkan semua filter tanpa render (dipakai klik do
   ['fSearch','fFrom','fTo','fSubFrom','fSubTo','fUrgency','rFrom','rTo'].forEach(function(id){ $(id).value = ''; });
   $('rangeBasis').value = 'received'; S.rq = 'all'; syncRangeUI();
   FILTERS.forEach(function(f){ $(f.id).value = ''; });
-  $('fNoGo').checked = false; $('fAsap').checked = true; S.needTender = false; S.remOnly = false;
+  $('fNoGo').checked = false; $('fAsap').checked = true; S.needTender = false; S.remOnly = false; S.fokusOnly = false;
 }
 function resetFilters(){
   var keepOpen = S.view === 'active' && !$('fUrgency').value; /* di RFQ Aktif, 'Atur ulang' tetap hanya yang belum submit */
@@ -3181,7 +3183,7 @@ function cap(s){ s = t(s); return s ? s.charAt(0).toUpperCase() + s.slice(1) : '
 
 /* ---------- Navigasi sidebar ---------- */
 function setView(view, urg){
-  S.view = view; S.remOnly = false; if(view !== 'active') S.openOnly = false; /* Statistik & Log selalu menghitung semua */
+  S.view = view; S.remOnly = false; S.fokusOnly = false; if(view !== 'active') S.openOnly = false; /* Statistik & Log selalu menghitung semua */
   if(view === 'active' && urg != null){
     $('fUrgency').value = urg;
     // Menu Deadline Minggu Ini / Overdue → urut deadline terdekat; RFQ Aktif & Submitted → RFQ terbaru
@@ -3806,8 +3808,9 @@ function renderActive(all){
   var html = thead(cols, S.sortA, 'A') + '<tbody>' + (rows.length ? rows.map(function(p, i){
     var dc = decChange(p);
     var dcl = decCls(p.decision);
-    return '<tr' + (dcl ? ' class="dec-t ' + dcl + (dc && dc.cls ? ' dec-new' : '') + '"' : '') + '>' +
-      '<td class="id">' + (i + 1) + '</td>' +
+    var fkc = fkOn(p);
+    return '<tr' + ((dcl || fkc) ? ' class="' + (dcl ? 'dec-t ' + dcl + (dc && dc.cls ? ' dec-new' : '') : '') + (fkc ? ' fk' : '') + '"' : '') + '>' +
+      '<td class="id">' + fkBtn(p) + '<span class="fkn">' + (i + 1) + '</span></td>' +
       '<td class="nowrap">' + esc(fmtS(p.received)) + '</td>' +
       '<td class="ttl"><a class="lnk" data-k="' + esc(p.key) + '" title="' + esc(t(p.title)) + '">' + esc(t(p.title)) + '</a>' + (function(){ var tc = tenderCell(p, true); return tc === '<span class="s">—</span>' ? '' : '<div class="tdr">' + tc + '</div>'; })() + '</td>' +
       '<td>' + esc(p.client) + '<div class="s">' + esc(p.clientType) + (t(p.pic) ? ' · PIC ' + picChip(p.pic) : '') + '</div></td>' +
@@ -3830,8 +3833,8 @@ function renderActive(all){
     var tgt = isDate(p.submission) ? fmtS(p.submission) : (t(p.submission) || '—');
     var dc = decChange(p);
     var dcl = decCls(p.decision);
-    return '<div class="rc' + (dcl ? ' dec-t ' + dcl : '') + (dc && dc.cls ? ' dec-new' : '') + '" data-k="' + esc(p.key) + '">' +
-      '<div class="rc-top"><div class="rc-title">' + esc(t(p.title)) + '</div>' + urgBadge(p.urg) + '</div>' +
+    return '<div class="rc' + (dcl ? ' dec-t ' + dcl : '') + (dc && dc.cls ? ' dec-new' : '') + (fkOn(p) ? ' fk' : '') + '" data-k="' + esc(p.key) + '">' +
+      '<div class="rc-top"><div class="rc-title">' + fkBtn(p) + esc(t(p.title)) + '</div>' + urgBadge(p.urg) + '</div>' +
       '<div class="rc-sub">' + esc(p.client) + (t(p.clientType) ? ' · ' + esc(p.clientType) : '') + '</div>' +
       '<div class="rc-grid">' +
         '<div><span>Target submit</span><b>' + esc(tgt) + (t(p.subTime) ? ' · ' + esc(p.subTime) : '') + '</b></div>' +
@@ -4596,7 +4599,7 @@ function rptFilterText(){
   var f = $('fFrom').value, to = $('fTo').value, sf = $('fSubFrom').value, st = $('fSubTo').value;
   if(f || to) a.push((S.view === 'log' ? 'Tgl input: ' : 'Date Received: ') + (f ? fmtD(f) : '…') + ' – ' + (to ? fmtD(to) : '…'));
   if(sf || st) a.push('Target Submit: ' + (sf ? fmtD(sf) : '…') + ' – ' + (st ? fmtD(st) : '…'));
-  if(S.remOnly) a.push('ASAP + overdue s.d. H-2'); if(S.needTender) a.push('Go belum di tender'); if(S.openOnly) a.push('Belum submit saja');
+  if(S.remOnly) a.push('ASAP + overdue s.d. H-2'); if(S.needTender) a.push('Go belum di tender'); if(S.openOnly) a.push('Belum submit saja'); if(S.fokusOnly) a.push('Fokus saya');
   if(RPT && RPT.stat){ if(!RPT.noGo) a.push('Not Go tidak disertakan'); } else if(!$('fNoGo').checked && S.view !== 'log') a.push('Not Go disembunyikan');
   if(!(RPT && RPT.stat) && S.view !== 'log' && !$('fAsap').checked && ($('fSubFrom').value || $('fSubTo').value || $('fUrgency').value === 'THIS WEEK')) a.push('ASAP disembunyikan');
   return a.length ? a.join('  ·  ') : 'Tanpa filter tambahan';
@@ -8472,6 +8475,85 @@ window.addEventListener('resize', function(){ var m = document.getElementById('s
   html[data-theme] #view-active #tblActive th{border-bottom:1px solid rgba(128,140,165,.32)!important}
 }
 </style>
+<style id="r16-fokus">
+.fkb{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;margin:0;border:0;border-radius:8px;background:transparent;color:var(--ink-3);cursor:pointer;line-height:1;vertical-align:middle;flex:none}
+.fkb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.fkb:hover{background:rgba(245,165,36,.16);color:#f5a524}
+.fkb.on{color:#f5a524}.fkb.on svg{fill:#f5a524}
+#tblActive td.id{text-align:center}
+#tblActive td.id .fkb{display:flex;margin:0 auto 2px}
+#tblActive td.id .fkn{display:block;text-align:center}
+html[data-theme] #view-active #tblActive tr.fk>td{background:rgba(245,165,36,.10)!important}
+html[data-theme] #view-active #tblActive tr.fk>td:first-child{box-shadow:inset 4px 0 0 #f5a524}
+html[data-theme] #view-active #tblActive tr.fk:hover>td{background:rgba(245,165,36,.16)!important}
+.rc.fk{border-color:rgba(245,165,36,.6)!important;box-shadow:inset 4px 0 0 #f5a524,0 1px 2px rgba(16,24,40,.05)}
+.rc-title .fkb{width:24px;height:24px;margin:-3px 4px -3px -4px}
+#btnFokusOnly{border-color:rgba(245,165,36,.6)!important;color:#f5a524!important}
+#nav button[data-fokus] .ic svg{fill:none}
+</style>
+<script>
+/* ===== V 2.1.0 (r16): tanda Fokus pribadi per RFQ — sheet "Fokus RFQ" (Fokus.gs); cadangan lokal di perangkat ===== */
+S.fokus = S.fokus || {}; S.fokusOnly = false;
+function fkUser(){ return (S.me && S.me.username) ? String(S.me.username).toLowerCase() : 'x'; }
+function fkLS(){ return 'rfq_fokus_' + fkUser(); }
+function fkKey(p){ return keyOf(t(p && p.title)); }
+function fkOn(p){ return !!S.fokus[fkKey(p)]; }
+function fkSave(){ try{ localStorage.setItem(fkLS(), JSON.stringify(Object.keys(S.fokus))); }catch(e){} }
+function fkBtn(p){
+  var on = fkOn(p);
+  return '<button type="button" class="fkb' + (on ? ' on' : '') + '" data-fk="' + esc(fkKey(p)) + '" data-fkt="' + esc(t(p.title)) + '" title="' + (on ? 'Lepas tanda Fokus' : 'Tandai sebagai Fokus (yang perlu saya kerjakan)') + '" aria-pressed="' + (on ? 'true' : 'false') + '"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button>';
+}
+function fkLoadLocal(){ try{ var a = JSON.parse(localStorage.getItem(fkLS()) || '[]'); if(Array.isArray(a)) a.forEach(function(k){ S.fokus[k] = 1; }); }catch(e){} }
+function loadFokus(){
+  fkLoadLocal();
+  return api('listFokus').then(function(a){
+    if(!Array.isArray(a)) return;
+    var srv = {}; a.forEach(function(k){ srv[String(k)] = 1; });
+    /* tanda yang hanya ada di perangkat (belum terkirim) dikirim ke server; selebihnya mengikuti server */
+    Object.keys(S.fokus).forEach(function(k){ if(!srv[k] && !S.fokusMissing){ var r = (S.rows || []).filter(function(x){ return fkKey(x) === k; })[0]; api('setFokus', k, r ? t(r.title) : k, 1).catch(function(){}); srv[k] = 1; } });
+    S.fokus = srv; S.fokusMissing = false; fkSave(); render();
+  }).catch(function(){ S.fokusMissing = true; render(); });
+}
+function fkToggle(key, title){
+  key = String(key || '').toLowerCase(); if(!key) return;
+  var on = !S.fokus[key];
+  if(on) S.fokus[key] = 1; else delete S.fokus[key];
+  fkSave(); render();
+  api('setFokus', key, title, on ? 1 : 0).catch(function(e){
+    if(!S.fokusMissing){ S.fokusMissing = true; toast('Tanda Fokus tersimpan di perangkat ini saja. Pasang Fokus.gs di Apps Script agar ikut ke HP/PC lain.', true); }
+  });
+}
+function fkCount(){ return (S.rows || []).filter(fkOn).length; }
+function fkPaint(){
+  var c = document.getElementById('ctFokus'); if(c){ var n = fkCount(); c.textContent = n || ''; }
+  var ch = document.getElementById('btnFokusOnly'); if(ch) ch.style.display = (S.fokusOnly && S.view === 'active') ? '' : 'none';
+  var nb = document.querySelector('#nav button[data-fokus]');
+  if(nb){
+    var on = S.view === 'active' && !!S.fokusOnly;
+    nb.classList.toggle('active', on);
+    if(on) document.querySelectorAll('#nav button[data-view="active"]:not([data-fokus]), #bnav button[data-view="active"]').forEach(function(b){ b.classList.remove('active'); });
+  }
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-fk]');
+  if(b){ e.stopPropagation(); e.preventDefault(); fkToggle(b.dataset.fk, b.dataset.fkt); return; }
+  var nv = e.target.closest && e.target.closest('#nav button[data-fokus]');
+  if(nv){
+    e.stopPropagation(); e.preventDefault();
+    try{ resetFilters(); }catch(x){}
+    S.openOnly = false; S.needTender = false; $('fUrgency').value = ''; $('fNoGo').checked = true;
+    setView('active'); S.fokusOnly = true; render();
+    try{ window.scrollTo(0, 0); }catch(x){}
+    if(typeof closeSide === 'function') try{ closeSide(); }catch(x){}
+  }
+}, true);
+var _rdFk = render;
+render = function(){ var r = _rdFk.apply(this, arguments); try{ fkPaint(); }catch(e){} return r; };
+var _mnFk = markNav;
+markNav = function(){ var r = _mnFk.apply(this, arguments); try{ fkPaint(); }catch(e){} return r; };
+var _adFk = applyData;
+applyData = function(d){ _adFk(d); try{ loadFokus(); }catch(e){} };
+</script>
 <!-- ===== V 2.1.0: Timeline Tender (Menu > Simulasi Timeline Proposal) ===== -->
 <style id="v208-tl">
 #tlFrame{width:100%;display:block;border:0;min-height:640px;background:transparent}
