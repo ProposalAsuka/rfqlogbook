@@ -2455,6 +2455,7 @@ html[data-theme=light] .lg2-logo .lg2-badge{
       <button data-view="active" data-urg="Selesai"><span class="ic" style="--ic:#22c55e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.2"/></svg></span><span class="lb">Submitted</span><span class="ct" id="ctSub">0</span></button>
       <button data-view="active" data-urg="" data-need="1"><span class="ic" style="--ic:#818cf8"><svg viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9 4.5h6v2.6H9zM9 13.2l2 2 4-4.2"/></svg></span><span class="lb">Go Belum di Tender</span><span class="ct" id="ctNeedT"></span></button>
       <button data-view="active" data-urg="" data-fokus="1"><span class="ic" style="--ic:#f5a524"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></span><span class="lb">Fokus Saya</span><span class="ct" id="ctFokus"></span></button>
+      <button data-view="active" data-urg="" data-nb="1"><span class="ic" style="--ic:#e5484d"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M6.2 6.2l11.6 11.6"/></svg></span><span class="lb">Tidak Bonafit</span><span class="ct" id="ctNb"></span></button>
       </div><div class="nav-lbl">Menu</div><div class="grp">
       <button data-view="cal" data-urg=""><span class="ic" style="--ic:#f472b6"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="lb">Kalender Kegiatan</span><span class="ct" id="ctCal" style="display:none" title="Agenda 7 hari ke depan"></span></button>
       <button data-view="log" data-urg=""><span class="ic" style="--ic:#a78bfa"><svg viewBox="0 0 24 24"><path d="M5.5 4.5h10.5a2.5 2.5 0 0 1 2.5 2.5v13H8a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M5.5 17.5A2.5 2.5 0 0 1 8 15h10.5"/></svg></span><span class="lb">Log Book</span><span class="ct" id="ctLog">0</span></button>
@@ -2564,7 +2565,7 @@ html[data-theme=light] .lg2-logo .lg2-badge{
         <div class="wcard hero-rem ag-rem empty" id="agRemBox"><div class="rem-bar"><div class="rem-main" onclick="toggleAgRem(event)" title="Lihat kegiatan terdekat"><span class="bell">📅<i id="agRemBadge">0</i></span><span class="rt1"><em>REMINDER</em><span class="rt-long"> · kegiatan 7 hari ke depan</span><span class="rt-short">Kegiatan</span></span></div><button class="car" id="agRemCar" onclick="toggleAgRem(event)" title="Lihat ringkas">▾</button></div><div class="rem" id="agWRem"></div></div>
       </div>
       <div class="dec-row" id="decRow">
-        <span class="dn-leg" id="decLeg" style="display:none"></span><button class="btn sm tneed on" id="btnOpenOnly" onclick="S.openOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏳ Belum submit ✕</button><button class="btn sm tneed on" id="btnFokusOnly" onclick="S.fokusOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">★ Fokus Saya ✕</button><button class="btn sm tneed on" id="btnRem" onclick="S.remOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏰ ASAP + overdue s.d. H-2 ✕</button><button class="btn sm tneed" id="btnNeedT" onclick="toggleNeedTender()" title="Project berstatus Go yang belum dihubungkan ke tender.asuka" style="display:none">⚠ Go belum di tender <b id="tnCnt">0</b></button>
+        <span class="dn-leg" id="decLeg" style="display:none"></span><button class="btn sm tneed on" id="btnOpenOnly" onclick="S.openOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏳ Belum submit ✕</button><button class="btn sm tneed on" id="btnFokusOnly" onclick="S.fokusOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">★ Fokus Saya ✕</button><button class="btn sm tneed on" id="btnNbOnly" onclick="S.nbOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⊘ Tidak Bonafit ✕</button><button class="btn sm tneed on" id="btnRem" onclick="S.remOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏰ ASAP + overdue s.d. H-2 ✕</button><button class="btn sm tneed" id="btnNeedT" onclick="toggleNeedTender()" title="Project berstatus Go yang belum dihubungkan ke tender.asuka" style="display:none">⚠ Go belum di tender <b id="tnCnt">0</b></button>
         <span class="tsp"></span>
         <button class="btn sm" id="btnResetMini" onclick="resetFilters()" style="display:none" title="Hapus semua filter">↺ Atur ulang filter</button>
       </div>
@@ -2720,6 +2721,7 @@ html[data-theme=light] .lg2-logo .lg2-badge{
       <div class="ff"><label>PIC Sales/MRK</label><select id="fSales" class="fsel" onchange="render()"></select></div>
       <div class="ff"><label>Decision</label><select id="fDecision" class="fsel" onchange="render()"></select></div>
       <div class="ff"><label>Status</label><select id="fStatus" class="fsel" onchange="render()"></select></div>
+      <div class="ff"><label>Client</label><select id="fClient" class="fsel" onchange="render()"></select></div>
       <div class="ff"><label>Client Type</label><select id="fClientType" class="fsel" onchange="render()"></select></div>
       <div class="ff not-log"><label>Deadline</label><select id="fUrgency" class="fsel not-log" onchange="render()">
             <option value="">Semua deadline</option><option value="OVERDUE">⛔ Overdue</option><option value="THIS WEEK">⚠ This week / ASAP</option><option value="LATER">Later</option><option value="Selesai">✓ Submitted</option>
@@ -3067,7 +3069,8 @@ var FILTERS = [
   {id: 'fDecision', k: 'decision', all: 'Semua decision'},
   {id: 'fStatus', k: 'status', all: 'Semua status'},
   {id: 'fClientType', k: 'clientType', all: 'Semua client type'},
-  {id: 'fSales', k: 'sales', all: 'Semua PIC Sales/MRK'}
+  {id: 'fSales', k: 'sales', all: 'Semua PIC Sales/MRK'},
+  {id: 'fClient', k: 'client', all: 'Semua client'}
 ];
 function buildFilterOptions(){
   initMsel();
@@ -3161,6 +3164,7 @@ function matchFilters(r, isLog, ignoreNoGo){
     if(S.needTender && (t(r.decision) !== 'Go' || tenderOf(r) || !tenderEligible(r))) return false;
     if(S.openOnly && r.urg === 'Selesai') return false;
     if(S.fokusOnly && !fkOn(r)) return false;
+    if(S.nbOnly && !nbOn(r)) return false;
     if(S.remOnly && !(isAsap(r) || r.urg === 'OVERDUE' || (r.days != null && isDate(r.submission) && r.days <= 2))) return false;
   }
   return true;
@@ -3169,7 +3173,7 @@ function clearFilters(){ /* bersihkan semua filter tanpa render (dipakai klik do
   ['fSearch','fFrom','fTo','fSubFrom','fSubTo','fUrgency','rFrom','rTo'].forEach(function(id){ $(id).value = ''; });
   $('rangeBasis').value = 'received'; S.rq = 'all'; syncRangeUI();
   FILTERS.forEach(function(f){ $(f.id).value = ''; });
-  $('fNoGo').checked = false; $('fAsap').checked = true; S.needTender = false; S.remOnly = false; S.fokusOnly = false;
+  $('fNoGo').checked = false; $('fAsap').checked = true; S.needTender = false; S.remOnly = false; S.fokusOnly = false; S.nbOnly = false;
 }
 function resetFilters(){
   var keepOpen = S.view === 'active' && !$('fUrgency').value; /* di RFQ Aktif, 'Atur ulang' tetap hanya yang belum submit */
@@ -3183,7 +3187,7 @@ function cap(s){ s = t(s); return s ? s.charAt(0).toUpperCase() + s.slice(1) : '
 
 /* ---------- Navigasi sidebar ---------- */
 function setView(view, urg){
-  S.view = view; S.remOnly = false; S.fokusOnly = false; if(view !== 'active') S.openOnly = false; /* Statistik & Log selalu menghitung semua */
+  S.view = view; S.remOnly = false; S.fokusOnly = false; S.nbOnly = false; if(view !== 'active') S.openOnly = false; /* Statistik & Log selalu menghitung semua */
   if(view === 'active' && urg != null){
     $('fUrgency').value = urg;
     // Menu Deadline Minggu Ini / Overdue → urut deadline terdekat; RFQ Aktif & Submitted → RFQ terbaru
@@ -3442,7 +3446,7 @@ function renderSide(all){
    ================================================================== */
 function render(){
   var nf = 0;
-  ['fCategory','fPic','fSales','fDecision','fStatus','fClientType','fUrgency'].forEach(function(id){ var on = !!$(id).value && $(id).style.display !== 'none'; $(id).classList.toggle('on', on); if(on) nf++; if($(id)._sel) syncMsel(id); });
+  ['fCategory','fPic','fSales','fClient','fDecision','fStatus','fClientType','fUrgency'].forEach(function(id){ var on = !!$(id).value && $(id).style.display !== 'none'; $(id).classList.toggle('on', on); if(on) nf++; if($(id)._sel) syncMsel(id); });
   if($('fNoGo').checked) nf++;
   if(S.rq && S.rq !== 'all') nf++;
   $('filtCount').textContent = nf ? String(nf) : '';
@@ -3808,11 +3812,11 @@ function renderActive(all){
   var html = thead(cols, S.sortA, 'A') + '<tbody>' + (rows.length ? rows.map(function(p, i){
     var dc = decChange(p);
     var dcl = decCls(p.decision);
-    var fkc = fkOn(p);
-    return '<tr' + ((dcl || fkc) ? ' class="' + (dcl ? 'dec-t ' + dcl + (dc && dc.cls ? ' dec-new' : '') : '') + (fkc ? ' fk' : '') + '"' : '') + '>' +
-      '<td class="id">' + fkBtn(p) + '<span class="fkn">' + (i + 1) + '</span></td>' +
+    var fkc = fkOn(p), nbc = nbOn(p);
+    return '<tr' + ((dcl || fkc || nbc) ? ' class="' + (dcl ? 'dec-t ' + dcl + (dc && dc.cls ? ' dec-new' : '') : '') + (fkc ? ' fk' : '') + (nbc ? ' nb' : '') + '"' : '') + '>' +
+      '<td class="id"><span class="fkn">' + (i + 1) + '</span></td>' +
       '<td class="nowrap">' + esc(fmtS(p.received)) + '</td>' +
-      '<td class="ttl"><a class="lnk" data-k="' + esc(p.key) + '" title="' + esc(t(p.title)) + '">' + esc(t(p.title)) + '</a>' + (function(){ var tc = tenderCell(p, true); return tc === '<span class="s">—</span>' ? '' : '<div class="tdr">' + tc + '</div>'; })() + '</td>' +
+      '<td class="ttl"><a class="lnk" data-k="' + esc(p.key) + '" title="' + esc(t(p.title)) + '">' + esc(t(p.title)) + '</a>' + nbTag(p) + (function(){ var tc = tenderCell(p, true); return '<div class="tdr">' + (tc === '<span class="s">—</span>' ? '' : tc) + '<span class="mk">' + fkBtn(p) + nbBtn(p) + '</span></div>'; })() + '</td>' +
       '<td>' + esc(p.client) + '<div class="s">' + esc(p.clientType) + (t(p.pic) ? ' · PIC ' + picChip(p.pic) : '') + '</div></td>' +
       '<td class="sp">' + salesCell(p) + '</td>' +
       '<td>' + esc(p.category) + '</td>' +
@@ -3833,8 +3837,8 @@ function renderActive(all){
     var tgt = isDate(p.submission) ? fmtS(p.submission) : (t(p.submission) || '—');
     var dc = decChange(p);
     var dcl = decCls(p.decision);
-    return '<div class="rc' + (dcl ? ' dec-t ' + dcl : '') + (dc && dc.cls ? ' dec-new' : '') + (fkOn(p) ? ' fk' : '') + '" data-k="' + esc(p.key) + '">' +
-      '<div class="rc-top"><div class="rc-title">' + fkBtn(p) + esc(t(p.title)) + '</div>' + urgBadge(p.urg) + '</div>' +
+    return '<div class="rc' + (dcl ? ' dec-t ' + dcl : '') + (dc && dc.cls ? ' dec-new' : '') + (fkOn(p) ? ' fk' : '') + (nbOn(p) ? ' nb' : '') + '" data-k="' + esc(p.key) + '">' +
+      '<div class="rc-top"><div class="rc-title">' + fkBtn(p) + nbBtn(p) + esc(t(p.title)) + nbTag(p) + '</div>' + urgBadge(p.urg) + '</div>' +
       '<div class="rc-sub">' + esc(p.client) + (t(p.clientType) ? ' · ' + esc(p.clientType) : '') + '</div>' +
       '<div class="rc-grid">' +
         '<div><span>Target submit</span><b>' + esc(tgt) + (t(p.subTime) ? ' · ' + esc(p.subTime) : '') + '</b></div>' +
@@ -4592,14 +4596,14 @@ function rptDonut(title, list, keyFn, fixed){
 }
 function rptChip(u, txt){ var c = u === 'OVERDUE' ? 'o' : u === 'THIS WEEK' ? 'w' : u === 'Selesai' ? 'g' : 'n'; return '<span class="rpt-ch ' + c + '">' + esc(txt) + '</span>'; }
 function rptFilterText(){
-  var a = [], names = {fCategory: 'Category', fPic: 'PIC', fDecision: 'Decision', fStatus: 'Status', fClientType: 'Client type'};
+  var a = [], names = {fCategory: 'Category', fPic: 'PIC', fSales: 'PIC Sales/MRK', fClient: 'Client', fDecision: 'Decision', fStatus: 'Status', fClientType: 'Client type'};
   Object.keys(names).forEach(function(id){ var v = $(id).value; if(v) a.push(names[id] + ': ' + v.split('\u0001').map(function(x){ return x === '__blank' ? '(kosong)' : x; }).join(', ')); });
   var u = $('fUrgency').value; if(u) a.push('Deadline: ' + u);
   var q = t($('fSearch').value); if(q) a.push('Cari: "' + q + '"');
   var f = $('fFrom').value, to = $('fTo').value, sf = $('fSubFrom').value, st = $('fSubTo').value;
   if(f || to) a.push((S.view === 'log' ? 'Tgl input: ' : 'Date Received: ') + (f ? fmtD(f) : '…') + ' – ' + (to ? fmtD(to) : '…'));
   if(sf || st) a.push('Target Submit: ' + (sf ? fmtD(sf) : '…') + ' – ' + (st ? fmtD(st) : '…'));
-  if(S.remOnly) a.push('ASAP + overdue s.d. H-2'); if(S.needTender) a.push('Go belum di tender'); if(S.openOnly) a.push('Belum submit saja'); if(S.fokusOnly) a.push('Fokus saya');
+  if(S.remOnly) a.push('ASAP + overdue s.d. H-2'); if(S.needTender) a.push('Go belum di tender'); if(S.openOnly) a.push('Belum submit saja'); if(S.fokusOnly) a.push('Fokus saya'); if(S.nbOnly) a.push('Tidak bonafit');
   if(RPT && RPT.stat){ if(!RPT.noGo) a.push('Not Go tidak disertakan'); } else if(!$('fNoGo').checked && S.view !== 'log') a.push('Not Go disembunyikan');
   if(!(RPT && RPT.stat) && S.view !== 'log' && !$('fAsap').checked && ($('fSubFrom').value || $('fSubTo').value || $('fUrgency').value === 'THIS WEEK')) a.push('ASAP disembunyikan');
   return a.length ? a.join('  ·  ') : 'Tanpa filter tambahan';
@@ -8457,13 +8461,13 @@ window.addEventListener('resize', function(){ var m = document.getElementById('s
   html[data-theme] #view-active #tblActive{min-width:1040px}
   html[data-theme] #view-active #tblActive th:nth-child(1){width:44px!important}
   html[data-theme] #view-active #tblActive th:nth-child(2){width:88px!important}
-  html[data-theme] #view-active #tblActive th:nth-child(3){width:19%!important}
+  html[data-theme] #view-active #tblActive th:nth-child(3){width:17%!important}
   html[data-theme] #view-active #tblActive th:nth-child(4){width:15%!important}
-  html[data-theme] #view-active #tblActive th:nth-child(5){width:138px!important}
+  html[data-theme] #view-active #tblActive th:nth-child(5){width:162px!important;white-space:nowrap!important}
   html[data-theme] #view-active #tblActive th:nth-child(6){width:140px!important}
   html[data-theme] #view-active #tblActive th:nth-child(7){width:128px!important}
   html[data-theme] #view-active #tblActive th:nth-child(8){width:150px!important}
-  html[data-theme] #view-active #tblActive th:nth-child(5),html[data-theme] #view-active #tblActive th:nth-child(6){white-space:normal!important;line-height:1.25}
+  html[data-theme] #view-active #tblActive th:nth-child(6){white-space:normal!important;line-height:1.25}
   html[data-theme] #view-active #tblActive td:nth-child(5),html[data-theme] #view-active #tblActive td:nth-child(6),html[data-theme] #view-active #tblActive td:nth-child(7){overflow:hidden;min-width:0!important}
   html[data-theme] #view-active #tblActive td:nth-child(5){white-space:normal}
   html[data-theme] #view-active #tblActive td:nth-child(5) .spw{max-width:100%}
@@ -8553,6 +8557,182 @@ var _mnFk = markNav;
 markNav = function(){ var r = _mnFk.apply(this, arguments); try{ fkPaint(); }catch(e){} return r; };
 var _adFk = applyData;
 applyData = function(d){ _adFk(d); try{ loadFokus(); }catch(e){} };
+</script>
+<style id="r17-bonafit">
+.nbb{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;margin:0;border:0;border-radius:8px;background:transparent;color:var(--ink-3);cursor:pointer;line-height:1;vertical-align:middle;flex:none}
+.nbb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;pointer-events:none}
+.nbb:hover{background:rgba(229,72,77,.16);color:#e5484d}
+.nbb.on{color:#e5484d;background:rgba(229,72,77,.14)}
+#tblActive td.id .nbb{display:flex;margin:0 auto 2px}
+.nbtag{display:inline-block;margin:5px 0 0;padding:1px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.03em;background:#e5484d;color:#fff;white-space:nowrap;vertical-align:middle}
+.rc-title .nbb{width:24px;height:24px;margin:-3px 4px -3px 0}
+.rc-title .nbtag{margin:0 0 0 6px}
+html[data-theme] #view-active #tblActive tr.nb>td{background:rgba(229,72,77,.07)!important}
+html[data-theme] #view-active #tblActive tr.nb>td:not(.id){opacity:.6}
+html[data-theme] #view-active #tblActive tr.nb>td:first-child{box-shadow:inset 4px 0 0 #e5484d}
+html[data-theme] #view-active #tblActive tr.nb:hover>td{background:rgba(229,72,77,.12)!important}
+html[data-theme] #view-active #tblActive tr.nb:hover>td:not(.id){opacity:.9}
+.rc.nb{border-color:rgba(229,72,77,.55)!important;box-shadow:inset 4px 0 0 #e5484d,0 1px 2px rgba(16,24,40,.05)}
+.rc.nb>*{opacity:.62}.rc.nb>.rc-top{opacity:1}.rc.nb .rc-title{opacity:1}
+#btnNbOnly{border-color:rgba(229,72,77,.6)!important;color:#e5484d!important}
+#nav button[data-nb] .ic svg{fill:none}
+#tblActive td.ttl .tdr .mk{display:inline-flex;align-items:center;gap:2px;margin-left:2px}
+#tblActive td.ttl .tdr .mk .fkb,#tblActive td.ttl .tdr .mk .nbb{display:inline-flex;margin:0;width:24px;height:24px}
+</style>
+<script>
+/* ===== V 2.1.0 (r17): penilaian awal "Tidak Bonafit" pribadi per RFQ — sheet "Tidak Bonafit" (Bonafit.gs); cadangan lokal ===== */
+S.nb = S.nb || {}; S.nbOnly = false;
+function nbLS(){ return 'rfq_nb_' + fkUser(); }
+function nbOn(p){ return !!S.nb[keyOf(t(p && p.title))]; }
+function nbSave(){ try{ localStorage.setItem(nbLS(), JSON.stringify(Object.keys(S.nb))); }catch(e){} }
+function nbBtn(p){
+  var on = nbOn(p);
+  return '<button type="button" class="nbb' + (on ? ' on' : '') + '" data-nbk="' + esc(keyOf(t(p.title))) + '" data-nbt="' + esc(t(p.title)) + '" title="' + (on ? 'Batalkan penilaian Tidak Bonafit' : 'Tandai Tidak Bonafit (penilaian awal)') + '" aria-pressed="' + (on ? 'true' : 'false') + '"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M6.2 6.2l11.6 11.6"/></svg></button>';
+}
+function nbTag(p){ return ''; } /* r20: tanpa tulisan, cukup highlight baris */
+function nbLoadLocal(){ try{ var a = JSON.parse(localStorage.getItem(nbLS()) || '[]'); if(Array.isArray(a)) a.forEach(function(k){ S.nb[k] = 1; }); }catch(e){} }
+function loadNb(){
+  nbLoadLocal();
+  return api('listBonafit').then(function(a){
+    if(!Array.isArray(a)) return;
+    var srv = {}; a.forEach(function(k){ srv[String(k)] = 1; });
+    Object.keys(S.nb).forEach(function(k){ if(!srv[k] && !S.nbMissing){ var r = (S.rows || []).filter(function(x){ return keyOf(t(x.title)) === k; })[0]; api('setBonafit', k, r ? t(r.title) : k, 1).catch(function(){}); srv[k] = 1; } });
+    S.nb = srv; S.nbMissing = false; nbSave(); render();
+  }).catch(function(){ S.nbMissing = true; render(); });
+}
+function nbToggle(key, title){
+  key = String(key || '').toLowerCase(); if(!key) return;
+  var on = !S.nb[key];
+  if(on) S.nb[key] = 1; else delete S.nb[key];
+  nbSave(); render();
+  api('setBonafit', key, title, on ? 1 : 0).catch(function(e){
+    if(!S.nbMissing){ S.nbMissing = true; toast('Tanda Tidak Bonafit tersimpan di perangkat ini saja. Pasang Bonafit.gs di Apps Script agar ikut ke HP/PC lain.', true); }
+  });
+}
+function nbCount(){ return (S.rows || []).filter(nbOn).length; }
+function nbPaint(){
+  var c = document.getElementById('ctNb'); if(c){ var n = nbCount(); c.textContent = n || ''; }
+  var ch = document.getElementById('btnNbOnly'); if(ch) ch.style.display = (S.nbOnly && S.view === 'active') ? '' : 'none';
+  var nb = document.querySelector('#nav button[data-nb]');
+  if(nb){
+    var on = S.view === 'active' && !!S.nbOnly;
+    nb.classList.toggle('active', on);
+    if(on) document.querySelectorAll('#nav button[data-view="active"]:not([data-nb]), #bnav button[data-view="active"]').forEach(function(b){ b.classList.remove('active'); });
+  }
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-nbk]');
+  if(b){ e.stopPropagation(); e.preventDefault(); nbToggle(b.dataset.nbk, b.dataset.nbt); return; }
+  var nv = e.target.closest && e.target.closest('#nav button[data-nb]');
+  if(nv){
+    e.stopPropagation(); e.preventDefault();
+    try{ resetFilters(); }catch(x){}
+    S.openOnly = false; S.needTender = false; $('fUrgency').value = ''; $('fNoGo').checked = true;
+    setView('active'); S.nbOnly = true; render();
+    try{ window.scrollTo(0, 0); }catch(x){}
+    if(typeof closeSide === 'function') try{ closeSide(); }catch(x){}
+  }
+}, true);
+var _rdNb = render;
+render = function(){ var r = _rdNb.apply(this, arguments); try{ nbPaint(); }catch(e){} return r; };
+var _mnNb = markNav;
+markNav = function(){ var r = _mnNb.apply(this, arguments); try{ nbPaint(); }catch(e){} return r; };
+var _adNb = applyData;
+applyData = function(d){ _adNb(d); try{ loadNb(); }catch(e){} };
+</script>
+<style id="r18-hf">
+.hff{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:4px;border-radius:6px;vertical-align:middle;color:var(--ink-3);cursor:pointer}
+.hff svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.hff:hover{background:var(--accent-soft);color:var(--accent)}
+.hff.on{background:var(--accent);color:#fff}.hff.on svg{fill:currentColor}
+#hfPop{position:fixed;z-index:99998;width:270px;max-width:92vw;display:none;flex-direction:column;border-radius:12px;background:var(--surface-2,var(--card,#fff));border:1px solid var(--line-3,var(--line));box-shadow:0 18px 40px -12px rgba(0,0,0,.55);font-family:var(--font);color:var(--ink,inherit);font-size:13px;text-transform:none;letter-spacing:0;font-weight:500}
+#hfPop.open{display:flex}
+#hfPop .hf-h{display:flex;gap:6px;padding:8px;border-bottom:1px solid var(--line-2,var(--line))}
+#hfPop .hf-h input{flex:1;min-width:0;height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line-3,var(--line));background:transparent;color:inherit;font:inherit}
+#hfPop .hf-h button,#hfPop .hf-f button{border:0;background:none;color:var(--accent);font-weight:700;font-size:12px;cursor:pointer;padding:0 6px}
+#hfPop .hf-l{max-height:min(46vh,320px);overflow:auto;padding:4px 6px}
+#hfPop .hf-l label{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;cursor:pointer;line-height:1.3}
+#hfPop .hf-l label:hover{background:var(--accent-soft)}
+#hfPop .hf-l label span{flex:1;min-width:0;overflow-wrap:anywhere}
+#hfPop .hf-l label i{font-style:normal;color:var(--ink-3);font-size:11px}
+#hfPop .hf-l input{margin:0;flex:none}
+#hfPop .hf-e{padding:14px;text-align:center;color:var(--ink-3)}
+#hfPop .hf-f{display:flex;justify-content:space-between;align-items:center;padding:7px 8px;border-top:1px solid var(--line-2,var(--line));color:var(--ink-3);font-size:12px}
+</style>
+<script>
+/* ===== V 2.1.0 (r18): ikon filter di header kolom Client dan PIC Sales/MRK (centang banyak + cari) ===== */
+(function(){
+  var HF = {client: 'fClient', sales: 'fSales'}, cur = null, pop = null;
+  var FUN = '<svg viewBox="0 0 24 24"><path d="M3.5 5h17l-6.6 7.8V19l-3.8 1.8v-8z"/></svg>';
+  function vals(id){
+    var m = {}, blank = 0, rows = S.rows || [];
+    if(id === 'fSales'){
+      ((S.options && S.options.sales) || []).forEach(function(v){ spNames(t(v)).forEach(function(n){ if(!(n in m)) m[n] = 0; }); });
+      rows.forEach(function(r){ var ns = spNames(t(r.sales)); if(!ns.length) blank++; ns.forEach(function(n){ m[n] = (m[n] || 0) + 1; }); });
+    } else {
+      rows.forEach(function(r){ var c = t(r.client); if(!c) blank++; else m[c] = (m[c] || 0) + 1; });
+    }
+    var a = Object.keys(m).sort(function(x, y){ return x.localeCompare(y, 'id', {sensitivity: 'base'}); }).map(function(k){ return {v: k, l: k, n: m[k]}; });
+    if(blank) a.push({v: '__blank', l: '(kosong)', n: blank});
+    return a;
+  }
+  function ensure(){
+    if(pop) return pop;
+    pop = document.createElement('div'); pop.id = 'hfPop';
+    pop.innerHTML = '<div class="hf-h"><input type="search" placeholder="Cari…" autocomplete="off"><button type="button" class="hf-c">Hapus</button></div><div class="hf-l"></div><div class="hf-f"><span class="hf-n"></span><button type="button" class="hf-x">Selesai</button></div>';
+    document.body.appendChild(pop);
+    pop.addEventListener('click', function(e){ e.stopPropagation(); });
+    pop.querySelector('input').addEventListener('input', function(){ list(); });
+    pop.querySelector('.hf-c').onclick = function(){ var el = $(cur); el.value = ''; render(); };
+    pop.querySelector('.hf-x').onclick = close;
+    pop.querySelector('.hf-l').addEventListener('change', function(){
+      var el = $(cur), sel = [];
+      [].slice.call(pop.querySelectorAll('.hf-l input:checked')).forEach(function(c){ sel.push(c.dataset.v); });
+      /* pilihan yang sedang tersembunyi oleh pencarian tetap dipertahankan */
+      (el._sel || []).forEach(function(v){ if(!pop.querySelector('.hf-l input[data-v="' + (window.CSS && CSS.escape ? CSS.escape(v) : v) + '"]') && sel.indexOf(v) < 0) sel.push(v); });
+      el._sel = sel; render();
+    });
+    return pop;
+  }
+  function list(){
+    if(!cur) return;
+    var el = $(cur), sel = el._sel || [], q = pop.querySelector('input').value.trim().toLowerCase();
+    var a = vals(cur).filter(function(o){ return !q || o.l.toLowerCase().indexOf(q) >= 0; });
+    pop.querySelector('.hf-l').innerHTML = a.length ? a.map(function(o){ return '<label><input type="checkbox" data-v="' + esc(o.v) + '"' + (sel.indexOf(o.v) >= 0 ? ' checked' : '') + '><span>' + esc(o.l) + '</span><i>' + o.n + '</i></label>'; }).join('') : '<div class="hf-e">Tidak ada yang cocok</div>';
+    pop.querySelector('.hf-n').textContent = sel.length ? sel.length + ' dipilih' : 'Belum ada pilihan';
+  }
+  function place(){
+    var ic = document.querySelector('#tblActive .hff[data-hf="' + cur + '"]');
+    if(!ic){ close(); return; }
+    var r = ic.getBoundingClientRect(), w = Math.min(270, window.innerWidth * .92);
+    var left = Math.max(8, Math.min(r.left - 20, window.innerWidth - w - 8));
+    pop.style.left = left + 'px'; pop.style.top = (r.bottom + 6) + 'px';
+  }
+  function open(id){
+    ensure(); cur = id; pop.querySelector('input').value = ''; list(); pop.classList.add('open'); place();
+    setTimeout(function(){ try{ pop.querySelector('input').focus(); }catch(e){} }, 30);
+  }
+  function close(){ if(pop) pop.classList.remove('open'); cur = null; }
+  function paint(){
+    document.querySelectorAll('#tblActive th[data-k]').forEach(function(th){
+      var id = HF[th.dataset.k]; if(!id || th.querySelector('.hff')) return;
+      var s = document.createElement('span'); s.className = 'hff'; s.dataset.hf = id; s.title = 'Filter kolom ini'; s.innerHTML = FUN; th.appendChild(s);
+    });
+    document.querySelectorAll('#tblActive .hff').forEach(function(ic){ var el = $(ic.dataset.hf); ic.classList.toggle('on', !!(el && el._sel && el._sel.length)); });
+    if(pop && pop.classList.contains('open')){ list(); place(); }
+  }
+  document.addEventListener('click', function(e){
+    var ic = e.target.closest && e.target.closest('.hff');
+    if(ic){ e.stopPropagation(); e.preventDefault(); if(pop && pop.classList.contains('open') && cur === ic.dataset.hf) close(); else open(ic.dataset.hf); return; }
+    if(pop && pop.classList.contains('open') && !e.target.closest('#hfPop')) close();
+  }, true);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') close(); });
+  window.addEventListener('resize', function(){ if(cur) place(); });
+  document.addEventListener('scroll', function(){ if(cur) place(); }, true);
+  var _rdHf = render;
+  render = function(){ var r = _rdHf.apply(this, arguments); try{ paint(); }catch(e){} return r; };
+  try{ paint(); }catch(e){}
+})();
 </script>
 <!-- ===== V 2.1.0: Timeline Tender (Menu > Simulasi Timeline Proposal) ===== -->
 <style id="v208-tl">
