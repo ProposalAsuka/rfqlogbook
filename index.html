@@ -8527,7 +8527,7 @@ function fkToggle(key, title){
     if(!S.fokusMissing){ S.fokusMissing = true; toast('Tanda Fokus tersimpan di perangkat ini saja. Pasang Fokus.gs di Apps Script agar ikut ke HP/PC lain.', true); }
   });
 }
-function fkCount(){ return (S.rows || []).filter(fkOn).length; }
+function fkCount(){ var u = {}; (S.rows || []).forEach(function(r){ if(fkOn(r)) u[keyOf(t(r.title))] = 1; }); return Object.keys(u).length; } /* r21: hitung project unik, bukan baris log */
 function fkPaint(){
   var c = document.getElementById('ctFokus'); if(c){ var n = fkCount(); c.textContent = n || ''; }
   var ch = document.getElementById('btnFokusOnly'); if(ch) ch.style.display = (S.fokusOnly && S.view === 'active') ? '' : 'none';
@@ -8609,7 +8609,7 @@ function nbToggle(key, title){
     if(!S.nbMissing){ S.nbMissing = true; toast('Tanda Tidak Bonafit tersimpan di perangkat ini saja. Pasang Bonafit.gs di Apps Script agar ikut ke HP/PC lain.', true); }
   });
 }
-function nbCount(){ return (S.rows || []).filter(nbOn).length; }
+function nbCount(){ var u = {}; (S.rows || []).forEach(function(r){ if(nbOn(r)) u[keyOf(t(r.title))] = 1; }); return Object.keys(u).length; } /* r21: project unik */
 function nbPaint(){
   var c = document.getElementById('ctNb'); if(c){ var n = nbCount(); c.textContent = n || ''; }
   var ch = document.getElementById('btnNbOnly'); if(ch) ch.style.display = (S.nbOnly && S.view === 'active') ? '' : 'none';
