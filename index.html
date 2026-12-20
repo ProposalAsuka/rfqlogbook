@@ -2455,7 +2455,7 @@ html[data-theme=light] .lg2-logo .lg2-badge{
       <button data-view="active" data-urg="Selesai"><span class="ic" style="--ic:#22c55e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.2"/></svg></span><span class="lb">Submitted</span><span class="ct" id="ctSub">0</span></button>
       <button data-view="active" data-urg="" data-need="1"><span class="ic" style="--ic:#818cf8"><svg viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9 4.5h6v2.6H9zM9 13.2l2 2 4-4.2"/></svg></span><span class="lb">Go Belum di Tender</span><span class="ct" id="ctNeedT"></span></button>
       <button data-view="active" data-urg="" data-fokus="1"><span class="ic" style="--ic:#f5a524"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></span><span class="lb">Fokus Saya</span><span class="ct" id="ctFokus"></span></button>
-      <button data-view="active" data-urg="" data-nb="1"><span class="ic" style="--ic:#e5484d"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M6.2 6.2l11.6 11.6"/></svg></span><span class="lb">Tidak Bonafit</span><span class="ct" id="ctNb"></span></button>
+      <button data-view="active" data-urg="" data-nb="1"><span class="ic" style="--ic:#e5484d"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M6.2 6.2l11.6 11.6"/></svg></span><span class="lb">Tidak Prioritas</span><span class="ct" id="ctNb"></span></button>
       </div><div class="nav-lbl">Menu</div><div class="grp">
       <button data-view="cal" data-urg=""><span class="ic" style="--ic:#f472b6"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="lb">Kalender Kegiatan</span><span class="ct" id="ctCal" style="display:none" title="Agenda 7 hari ke depan"></span></button>
       <button data-view="log" data-urg=""><span class="ic" style="--ic:#a78bfa"><svg viewBox="0 0 24 24"><path d="M5.5 4.5h10.5a2.5 2.5 0 0 1 2.5 2.5v13H8a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M5.5 17.5A2.5 2.5 0 0 1 8 15h10.5"/></svg></span><span class="lb">Log Book</span><span class="ct" id="ctLog">0</span></button>
@@ -2565,7 +2565,7 @@ html[data-theme=light] .lg2-logo .lg2-badge{
         <div class="wcard hero-rem ag-rem empty" id="agRemBox"><div class="rem-bar"><div class="rem-main" onclick="toggleAgRem(event)" title="Lihat kegiatan terdekat"><span class="bell">📅<i id="agRemBadge">0</i></span><span class="rt1"><em>REMINDER</em><span class="rt-long"> · kegiatan 7 hari ke depan</span><span class="rt-short">Kegiatan</span></span></div><button class="car" id="agRemCar" onclick="toggleAgRem(event)" title="Lihat ringkas">▾</button></div><div class="rem" id="agWRem"></div></div>
       </div>
       <div class="dec-row" id="decRow">
-        <span class="dn-leg" id="decLeg" style="display:none"></span><button class="btn sm tneed on" id="btnOpenOnly" onclick="S.openOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏳ Belum submit ✕</button><button class="btn sm tneed on" id="btnFokusOnly" onclick="S.fokusOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">★ Fokus Saya ✕</button><button class="btn sm tneed on" id="btnNbOnly" onclick="S.nbOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⊘ Tidak Bonafit ✕</button><button class="btn sm tneed on" id="btnRem" onclick="S.remOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏰ ASAP + overdue s.d. H-2 ✕</button><button class="btn sm tneed" id="btnNeedT" onclick="toggleNeedTender()" title="Project berstatus Go yang belum dihubungkan ke tender.asuka" style="display:none">⚠ Go belum di tender <b id="tnCnt">0</b></button>
+        <span class="dn-leg" id="decLeg" style="display:none"></span><button class="btn sm tneed on" id="btnOpenOnly" onclick="S.openOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏳ Belum submit ✕</button><button class="btn sm tneed on" id="btnFokusOnly" onclick="S.fokusOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">★ Fokus Saya ✕</button><button class="btn sm tneed on" id="btnNbOnly" onclick="S.nbOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⊘ Tidak Prioritas ✕</button><button class="btn sm tneed on" id="btnRem" onclick="S.remOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏰ ASAP + overdue s.d. H-2 ✕</button><button class="btn sm tneed" id="btnNeedT" onclick="toggleNeedTender()" title="Project berstatus Go yang belum dihubungkan ke tender.asuka" style="display:none">⚠ Go belum di tender <b id="tnCnt">0</b></button>
         <span class="tsp"></span>
         <button class="btn sm" id="btnResetMini" onclick="resetFilters()" style="display:none" title="Hapus semua filter">↺ Atur ulang filter</button>
       </div>
@@ -2575,6 +2575,7 @@ html[data-theme=light] .lg2-logo .lg2-badge{
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
             <input type="search" id="fSearch" placeholder="Cari project, client, remark…" oninput="render()">
           </div>
+        <div id="picQ"><button type="button" class="pqb" data-q="Project">Project <i></i></button><button type="button" class="pqb" data-q="O&amp;M">O&amp;M <i></i></button><button type="button" class="pqb" data-q="FAB">FAB <i></i></button></div>
         <div class="rng" id="rngBox">
           <button type="button" class="rng-b" id="rngBasisBtn" onclick="toggleTb('rngBasisMenu',event)" title="Acuan rentang"><span class="v12-ico" id="rngBasisIco"><svg class="v12-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 13h4.5l1.5 2.5h5L16 13h4.5"/><path d="M6 5h12l2.5 8v6.5h-17V13z"/></svg></span><span class="lbl" id="rngBasisTxt">Date Received</span><svg class="v12-ic chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <button type="button" class="rng-r" id="rngRangeBtn" onclick="toggleTb('rngRangeMenu',event)" title="Pilih rentang waktu"><span class="hp-only"><svg class="v12-ic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="lbl" id="rngRangeTxt">Semua</span><svg class="v12-ic chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -3141,6 +3142,7 @@ function matchFilters(r, isLog, ignoreNoGo){
     var rv = t(r[FILTERS[i].k]), rvs = FILTERS[i].k === 'sales' ? spNames(rv) : [rv];
     if(!v.split('\u0001').some(function(s){ return s === '__blank' ? rv === '' : rvs.indexOf(s) >= 0; })) return false;
   }
+  if(S.picQ && !pqMatch(r, S.picQ)) return false;
   var q = t($('fSearch').value).toLowerCase();
   if(q){
     var hay = [r.title, r.client, r.remark, r.status, r.pic, r.sales, r.by, who(r.by)].join(' ').toLowerCase();
@@ -3449,6 +3451,7 @@ function render(){
   ['fCategory','fPic','fSales','fClient','fDecision','fStatus','fClientType','fUrgency'].forEach(function(id){ var on = !!$(id).value && $(id).style.display !== 'none'; $(id).classList.toggle('on', on); if(on) nf++; if($(id)._sel) syncMsel(id); });
   if($('fNoGo').checked) nf++;
   if(S.rq && S.rq !== 'all') nf++;
+  if(S.picQ) nf++;
   $('filtCount').textContent = nf ? String(nf) : '';
   var all = projects();
   renderSide(all);
@@ -4603,7 +4606,7 @@ function rptFilterText(){
   var f = $('fFrom').value, to = $('fTo').value, sf = $('fSubFrom').value, st = $('fSubTo').value;
   if(f || to) a.push((S.view === 'log' ? 'Tgl input: ' : 'Date Received: ') + (f ? fmtD(f) : '…') + ' – ' + (to ? fmtD(to) : '…'));
   if(sf || st) a.push('Target Submit: ' + (sf ? fmtD(sf) : '…') + ' – ' + (st ? fmtD(st) : '…'));
-  if(S.remOnly) a.push('ASAP + overdue s.d. H-2'); if(S.needTender) a.push('Go belum di tender'); if(S.openOnly) a.push('Belum submit saja'); if(S.fokusOnly) a.push('Fokus saya'); if(S.nbOnly) a.push('Tidak bonafit');
+  if(S.remOnly) a.push('ASAP + overdue s.d. H-2'); if(S.needTender) a.push('Go belum di tender'); if(S.openOnly) a.push('Belum submit saja'); if(S.picQ) a.push('PIC ' + S.picQ + ' + Under Review + kosong'); if(S.fokusOnly) a.push('Fokus saya'); if(S.nbOnly) a.push('Tidak prioritas');
   if(RPT && RPT.stat){ if(!RPT.noGo) a.push('Not Go tidak disertakan'); } else if(!$('fNoGo').checked && S.view !== 'log') a.push('Not Go disembunyikan');
   if(!(RPT && RPT.stat) && S.view !== 'log' && !$('fAsap').checked && ($('fSubFrom').value || $('fSubTo').value || $('fUrgency').value === 'THIS WEEK')) a.push('ASAP disembunyikan');
   return a.length ? a.join('  ·  ') : 'Tanpa filter tambahan';
@@ -8580,14 +8583,14 @@ html[data-theme] #view-active #tblActive tr.nb:hover>td:not(.id){opacity:.9}
 #tblActive td.ttl .tdr .mk .fkb,#tblActive td.ttl .tdr .mk .nbb{display:inline-flex;margin:0;width:24px;height:24px}
 </style>
 <script>
-/* ===== V 2.1.0 (r17): penilaian awal "Tidak Bonafit" pribadi per RFQ — sheet "Tidak Bonafit" (Bonafit.gs); cadangan lokal ===== */
+/* ===== V 2.1.0 (r17): penilaian awal "Tidak Prioritas" pribadi per RFQ — sheet "Tidak Prioritas" (Bonafit.gs); cadangan lokal ===== */
 S.nb = S.nb || {}; S.nbOnly = false;
 function nbLS(){ return 'rfq_nb_' + fkUser(); }
 function nbOn(p){ return !!S.nb[keyOf(t(p && p.title))]; }
 function nbSave(){ try{ localStorage.setItem(nbLS(), JSON.stringify(Object.keys(S.nb))); }catch(e){} }
 function nbBtn(p){
   var on = nbOn(p);
-  return '<button type="button" class="nbb' + (on ? ' on' : '') + '" data-nbk="' + esc(keyOf(t(p.title))) + '" data-nbt="' + esc(t(p.title)) + '" title="' + (on ? 'Batalkan penilaian Tidak Bonafit' : 'Tandai Tidak Bonafit (penilaian awal)') + '" aria-pressed="' + (on ? 'true' : 'false') + '"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M6.2 6.2l11.6 11.6"/></svg></button>';
+  return '<button type="button" class="nbb' + (on ? ' on' : '') + '" data-nbk="' + esc(keyOf(t(p.title))) + '" data-nbt="' + esc(t(p.title)) + '" title="' + (on ? 'Batalkan Tidak Prioritas' : 'Tandai Tidak Prioritas (bukan prioritas)') + '" aria-pressed="' + (on ? 'true' : 'false') + '"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M6.2 6.2l11.6 11.6"/></svg></button>';
 }
 function nbTag(p){ return ''; } /* r20: tanpa tulisan, cukup highlight baris */
 function nbLoadLocal(){ try{ var a = JSON.parse(localStorage.getItem(nbLS()) || '[]'); if(Array.isArray(a)) a.forEach(function(k){ S.nb[k] = 1; }); }catch(e){} }
@@ -8606,7 +8609,7 @@ function nbToggle(key, title){
   if(on) S.nb[key] = 1; else delete S.nb[key];
   nbSave(); render();
   api('setBonafit', key, title, on ? 1 : 0).catch(function(e){
-    if(!S.nbMissing){ S.nbMissing = true; toast('Tanda Tidak Bonafit tersimpan di perangkat ini saja. Pasang Bonafit.gs di Apps Script agar ikut ke HP/PC lain.', true); }
+    if(!S.nbMissing){ S.nbMissing = true; toast('Tanda Tidak Prioritas tersimpan di perangkat ini saja. Pasang Bonafit.gs di Apps Script agar ikut ke HP/PC lain.', true); }
   });
 }
 function nbCount(){ var u = {}; (S.rows || []).forEach(function(r){ if(nbOn(r)) u[keyOf(t(r.title))] = 1; }); return Object.keys(u).length; } /* r21: project unik */
@@ -8733,6 +8736,40 @@ applyData = function(d){ _adNb(d); try{ loadNb(); }catch(e){} };
   render = function(){ var r = _rdHf.apply(this, arguments); try{ paint(); }catch(e){} return r; };
   try{ paint(); }catch(e){}
 })();
+</script>
+<style id="r22-pq">
+#picQ{display:flex;align-items:center;gap:6px;flex:none}
+#picQ .pqb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;border:1.5px solid var(--pc);background:transparent;color:var(--pc);font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+#picQ .pqb i{font-style:normal;font-size:11px;font-weight:700;opacity:.8}
+#picQ .pqb:hover{background:color-mix(in srgb,var(--pc) 16%,transparent)}
+#picQ .pqb.on{background:var(--pc);color:#fff;box-shadow:0 4px 14px -4px var(--pc)}
+#picQ .pqb.on i{opacity:.95}
+#picQ [data-q="Project"]{--pc:#16a34a}#picQ [data-q="O&M"]{--pc:#3b82f6}#picQ [data-q="FAB"]{--pc:#f97316}
+@media (max-width:800px){html #filterBox{flex-wrap:wrap!important;row-gap:8px}html #filterBox .search{order:1}html #filterBox .rng{order:2}html #picQ{order:3;flex:1 0 100%;gap:8px}#picQ .pqb{flex:1;justify-content:center;height:34px;padding:0 10px;font-size:13px}}
+</style>
+<script>
+/* ===== V 2.1.0 (r22): filter cepat PIC Proposal — Project / O&M / FAB (+ Under Review + kosong) ===== */
+S.picQ = S.picQ || '';
+function pqMatch(r, q){ var pc = t(r.pic); return pc === q || pc === '' || pc === 'Under Review'; }
+function pqPaint(){
+  var box = document.getElementById('picQ'); if(!box) return;
+  var all = S._sideAll || [];
+  [].forEach.call(box.querySelectorAll('.pqb'), function(b){
+    var q = b.dataset.q, n = all.filter(function(p){ return p.urg !== 'Selesai' && t(p.decision) !== 'Not Go' && pqMatch(p, q); }).length;
+    b.querySelector('i').textContent = n;
+    b.classList.toggle('on', S.picQ === q);
+    b.title = 'PIC ' + q + ' + Under Review + belum ada PIC' + (S.picQ === q ? ' (klik lagi untuk lepas)' : '');
+  });
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('#picQ .pqb'); if(!b) return;
+  e.stopPropagation(); e.preventDefault();
+  S.picQ = (S.picQ === b.dataset.q) ? '' : b.dataset.q; render();
+}, true);
+var _rdPq = render;
+render = function(){ var r = _rdPq.apply(this, arguments); try{ pqPaint(); }catch(e){} return r; };
+var _rfPq = resetFilters;
+resetFilters = function(){ S.picQ = ''; return _rfPq.apply(this, arguments); };
 </script>
 <!-- ===== V 2.1.0: Timeline Tender (Menu > Simulasi Timeline Proposal) ===== -->
 <style id="v208-tl">
