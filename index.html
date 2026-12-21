@@ -2454,7 +2454,7 @@ html[data-theme=light] .lg2-logo .lg2-badge{
       <button data-view="active" data-urg="OVERDUE"><span class="ic" style="--ic:#f43f5e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.6v5.2M12 16.3h.01"/></svg></span><span class="lb">Overdue</span><span class="ct red" id="ctOver">0</span></button>
       <button data-view="active" data-urg="Selesai"><span class="ic" style="--ic:#22c55e"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.6 2.6 5-5.2"/></svg></span><span class="lb">Submitted</span><span class="ct" id="ctSub">0</span></button>
       <button data-view="active" data-urg="" data-need="1"><span class="ic" style="--ic:#818cf8"><svg viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9 4.5h6v2.6H9zM9 13.2l2 2 4-4.2"/></svg></span><span class="lb">Go Belum di Tender</span><span class="ct" id="ctNeedT"></span></button>
-      <button data-view="active" data-urg="" data-fokus="1"><span class="ic" style="--ic:#f5a524"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></span><span class="lb">Fokus Saya</span><span class="ct" id="ctFokus"></span></button>
+      <button data-view="active" data-urg="" data-fokus="1"><span class="ic" style="--ic:#f5a524"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></span><span class="lb">Fokus/Belum di tindak lanjut</span><span class="ct" id="ctFokus"></span></button>
       <button data-view="active" data-urg="" data-nb="1"><span class="ic" style="--ic:#e5484d"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M6.2 6.2l11.6 11.6"/></svg></span><span class="lb">Tidak Prioritas</span><span class="ct" id="ctNb"></span></button>
       </div><div class="nav-lbl">Menu</div><div class="grp">
       <button data-view="cal" data-urg=""><span class="ic" style="--ic:#f472b6"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="lb">Kalender Kegiatan</span><span class="ct" id="ctCal" style="display:none" title="Agenda 7 hari ke depan"></span></button>
@@ -2565,7 +2565,7 @@ html[data-theme=light] .lg2-logo .lg2-badge{
         <div class="wcard hero-rem ag-rem empty" id="agRemBox"><div class="rem-bar"><div class="rem-main" onclick="toggleAgRem(event)" title="Lihat kegiatan terdekat"><span class="bell">📅<i id="agRemBadge">0</i></span><span class="rt1"><em>REMINDER</em><span class="rt-long"> · kegiatan 7 hari ke depan</span><span class="rt-short">Kegiatan</span></span></div><button class="car" id="agRemCar" onclick="toggleAgRem(event)" title="Lihat ringkas">▾</button></div><div class="rem" id="agWRem"></div></div>
       </div>
       <div class="dec-row" id="decRow">
-        <span class="dn-leg" id="decLeg" style="display:none"></span><button class="btn sm tneed on" id="btnOpenOnly" onclick="S.openOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏳ Belum submit ✕</button><button class="btn sm tneed on" id="btnFokusOnly" onclick="S.fokusOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">★ Fokus Saya ✕</button><button class="btn sm tneed on" id="btnNbOnly" onclick="S.nbOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⊘ Tidak Prioritas ✕</button><button class="btn sm tneed on" id="btnRem" onclick="S.remOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏰ ASAP + overdue s.d. H-2 ✕</button><button class="btn sm tneed" id="btnNeedT" onclick="toggleNeedTender()" title="Project berstatus Go yang belum dihubungkan ke tender.asuka" style="display:none">⚠ Go belum di tender <b id="tnCnt">0</b></button>
+        <span class="dn-leg" id="decLeg" style="display:none"></span><button class="btn sm tneed on" id="btnOpenOnly" onclick="S.openOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏳ Belum submit ✕</button><button class="btn sm tneed on" id="btnFokusOnly" onclick="S.fokusOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">★ Fokus/Belum di tindak lanjut ✕</button><button class="btn sm tneed on" id="btnNbOnly" onclick="S.nbOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⊘ Tidak Prioritas ✕</button><button class="btn sm tneed on" id="btnRem" onclick="S.remOnly=false;render()" title="Klik untuk menampilkan semua lagi" style="display:none">⏰ ASAP + overdue s.d. H-2 ✕</button><button class="btn sm tneed" id="btnNeedT" onclick="toggleNeedTender()" title="Project berstatus Go yang belum dihubungkan ke tender.asuka" style="display:none">⚠ Go belum di tender <b id="tnCnt">0</b></button>
         <span class="tsp"></span>
         <button class="btn sm" id="btnResetMini" onclick="resetFilters()" style="display:none" title="Hapus semua filter">↺ Atur ulang filter</button>
       </div>
@@ -4606,7 +4606,7 @@ function rptFilterText(){
   var f = $('fFrom').value, to = $('fTo').value, sf = $('fSubFrom').value, st = $('fSubTo').value;
   if(f || to) a.push((S.view === 'log' ? 'Tgl input: ' : 'Date Received: ') + (f ? fmtD(f) : '…') + ' – ' + (to ? fmtD(to) : '…'));
   if(sf || st) a.push('Target Submit: ' + (sf ? fmtD(sf) : '…') + ' – ' + (st ? fmtD(st) : '…'));
-  if(S.remOnly) a.push('ASAP + overdue s.d. H-2'); if(S.needTender) a.push('Go belum di tender'); if(S.openOnly) a.push('Belum submit saja'); if(S.picQ) a.push('PIC ' + S.picQ + ' + Under Review + kosong'); if(S.fokusOnly) a.push('Fokus saya'); if(S.nbOnly) a.push('Tidak prioritas');
+  if(S.remOnly) a.push('ASAP + overdue s.d. H-2'); if(S.needTender) a.push('Go belum di tender'); if(S.openOnly) a.push('Belum submit saja'); if(S.picQ) a.push('PIC ' + S.picQ + ' + Under Review + kosong'); if(S.fokusOnly) a.push('Fokus/Belum di tindak lanjut'); if(S.nbOnly) a.push('Tidak prioritas');
   if(RPT && RPT.stat){ if(!RPT.noGo) a.push('Not Go tidak disertakan'); } else if(!$('fNoGo').checked && S.view !== 'log') a.push('Not Go disembunyikan');
   if(!(RPT && RPT.stat) && S.view !== 'log' && !$('fAsap').checked && ($('fSubFrom').value || $('fSubTo').value || $('fUrgency').value === 'THIS WEEK')) a.push('ASAP disembunyikan');
   return a.length ? a.join('  ·  ') : 'Tanpa filter tambahan';
@@ -8506,28 +8506,43 @@ function fkLS(){ return 'rfq_fokus_' + fkUser(); }
 function fkKey(p){ return keyOf(t(p && p.title)); }
 function fkOn(p){ return !!S.fokus[fkKey(p)]; }
 function fkSave(){ try{ localStorage.setItem(fkLS(), JSON.stringify(Object.keys(S.fokus))); }catch(e){} }
+function fkTip(p, on){
+  if(!on) return 'Tandai Fokus / Belum di tindak lanjut (terlihat oleh semua user)';
+  var m = S.fokus[fkKey(p)], who = (m && m.u) ? ' oleh ' + m.u + (m.w ? ' · ' + m.w : '') : '';
+  return 'Fokus / Belum di tindak lanjut — ditandai' + who + '. Klik untuk melepas (berlaku untuk semua user)';
+}
 function fkBtn(p){
   var on = fkOn(p);
-  return '<button type="button" class="fkb' + (on ? ' on' : '') + '" data-fk="' + esc(fkKey(p)) + '" data-fkt="' + esc(t(p.title)) + '" title="' + (on ? 'Lepas tanda Fokus' : 'Tandai sebagai Fokus (yang perlu saya kerjakan)') + '" aria-pressed="' + (on ? 'true' : 'false') + '"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button>';
+  return '<button type="button" class="fkb' + (on ? ' on' : '') + '" data-fk="' + esc(fkKey(p)) + '" data-fkt="' + esc(t(p.title)) + '" title="' + fkTip(p, on) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><svg viewBox="0 0 24 24"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg></button>';
 }
 function fkLoadLocal(){ try{ var a = JSON.parse(localStorage.getItem(fkLS()) || '[]'); if(Array.isArray(a)) a.forEach(function(k){ S.fokus[k] = 1; }); }catch(e){} }
+function fkPend(){ try{ var a = JSON.parse(localStorage.getItem('rfq_fokus_pend') || '{}'); return (a && typeof a === 'object') ? a : {}; }catch(e){ return {}; } }
+function fkPendSave(o){ try{ if(Object.keys(o).length) localStorage.setItem('rfq_fokus_pend', JSON.stringify(o)); else localStorage.removeItem('rfq_fokus_pend'); }catch(e){} }
 function loadFokus(){
   fkLoadLocal();
   return api('listFokus').then(function(a){
     if(!Array.isArray(a)) return;
-    var srv = {}; a.forEach(function(k){ srv[String(k)] = 1; });
-    /* tanda yang hanya ada di perangkat (belum terkirim) dikirim ke server; selebihnya mengikuti server */
-    Object.keys(S.fokus).forEach(function(k){ if(!srv[k] && !S.fokusMissing){ var r = (S.rows || []).filter(function(x){ return fkKey(x) === k; })[0]; api('setFokus', k, r ? t(r.title) : k, 1).catch(function(){}); srv[k] = 1; } });
+    /* r23: server = sumber kebenaran, tanda DIBAGIKAN ke semua user (item: {k,u,w}; server lama: teks key) */
+    var srv = {}; a.forEach(function(x){ if(x && typeof x === 'object'){ if(x.k) srv[String(x.k)] = {u: x.u || '', w: x.w || ''}; } else if(x) srv[String(x)] = 1; });
+    /* perubahan yang tertunda (dibuat saat server tak terjangkau) dikirim sekarang */
+    var pend = fkPend(), me = fkUser();
+    Object.keys(pend).forEach(function(k){
+      var it = pend[k]; if(!it) return;
+      if(it.on){ if(!srv[k]) srv[k] = {u: me, w: ''}; } else delete srv[k];
+      api('setFokus', k, it.t || k, it.on ? 1 : 0).catch(function(){});
+    });
+    fkPendSave({});
     S.fokus = srv; S.fokusMissing = false; fkSave(); render();
   }).catch(function(){ S.fokusMissing = true; render(); });
 }
 function fkToggle(key, title){
   key = String(key || '').toLowerCase(); if(!key) return;
   var on = !S.fokus[key];
-  if(on) S.fokus[key] = 1; else delete S.fokus[key];
+  if(on) S.fokus[key] = {u: fkUser(), w: ''}; else delete S.fokus[key];
   fkSave(); render();
   api('setFokus', key, title, on ? 1 : 0).catch(function(e){
-    if(!S.fokusMissing){ S.fokusMissing = true; toast('Tanda Fokus tersimpan di perangkat ini saja. Pasang Fokus.gs di Apps Script agar ikut ke HP/PC lain.', true); }
+    var pd = fkPend(); pd[key] = {on: on, t: title}; fkPendSave(pd);
+    if(!S.fokusMissing){ S.fokusMissing = true; toast('Tanda Fokus baru tersimpan di perangkat ini dan akan dikirim saat server tersambung. Pasang Fokus.gs terbaru di Apps Script agar terlihat semua user.', true); }
   });
 }
 function fkCount(){ var u = {}; (S.rows || []).forEach(function(r){ if(fkOn(r)) u[keyOf(t(r.title))] = 1; }); return Object.keys(u).length; } /* r21: hitung project unik, bukan baris log */
@@ -8588,28 +8603,43 @@ S.nb = S.nb || {}; S.nbOnly = false;
 function nbLS(){ return 'rfq_nb_' + fkUser(); }
 function nbOn(p){ return !!S.nb[keyOf(t(p && p.title))]; }
 function nbSave(){ try{ localStorage.setItem(nbLS(), JSON.stringify(Object.keys(S.nb))); }catch(e){} }
+function nbTip(p, on){
+  if(!on) return 'Tandai Tidak Prioritas (terlihat oleh semua user)';
+  var m = S.nb[keyOf(t(p.title))], who = (m && m.u) ? ' oleh ' + m.u + (m.w ? ' · ' + m.w : '') : '';
+  return 'Tidak Prioritas — ditandai' + who + '. Klik untuk melepas (berlaku untuk semua user)';
+}
 function nbBtn(p){
   var on = nbOn(p);
-  return '<button type="button" class="nbb' + (on ? ' on' : '') + '" data-nbk="' + esc(keyOf(t(p.title))) + '" data-nbt="' + esc(t(p.title)) + '" title="' + (on ? 'Batalkan Tidak Prioritas' : 'Tandai Tidak Prioritas (bukan prioritas)') + '" aria-pressed="' + (on ? 'true' : 'false') + '"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M6.2 6.2l11.6 11.6"/></svg></button>';
+  return '<button type="button" class="nbb' + (on ? ' on' : '') + '" data-nbk="' + esc(keyOf(t(p.title))) + '" data-nbt="' + esc(t(p.title)) + '" title="' + nbTip(p, on) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M6.2 6.2l11.6 11.6"/></svg></button>';
 }
 function nbTag(p){ return ''; } /* r20: tanpa tulisan, cukup highlight baris */
 function nbLoadLocal(){ try{ var a = JSON.parse(localStorage.getItem(nbLS()) || '[]'); if(Array.isArray(a)) a.forEach(function(k){ S.nb[k] = 1; }); }catch(e){} }
+function nbPend(){ try{ var a = JSON.parse(localStorage.getItem('rfq_nb_pend') || '{}'); return (a && typeof a === 'object') ? a : {}; }catch(e){ return {}; } }
+function nbPendSave(o){ try{ if(Object.keys(o).length) localStorage.setItem('rfq_nb_pend', JSON.stringify(o)); else localStorage.removeItem('rfq_nb_pend'); }catch(e){} }
 function loadNb(){
   nbLoadLocal();
   return api('listBonafit').then(function(a){
     if(!Array.isArray(a)) return;
-    var srv = {}; a.forEach(function(k){ srv[String(k)] = 1; });
-    Object.keys(S.nb).forEach(function(k){ if(!srv[k] && !S.nbMissing){ var r = (S.rows || []).filter(function(x){ return keyOf(t(x.title)) === k; })[0]; api('setBonafit', k, r ? t(r.title) : k, 1).catch(function(){}); srv[k] = 1; } });
+    /* r24: tanda DIBAGIKAN ke semua user; server = sumber kebenaran (item {k,u,w}; server lama: teks key) */
+    var srv = {}; a.forEach(function(x){ if(x && typeof x === 'object'){ if(x.k) srv[String(x.k)] = {u: x.u || '', w: x.w || ''}; } else if(x) srv[String(x)] = 1; });
+    var pend = nbPend(), me = fkUser();
+    Object.keys(pend).forEach(function(k){
+      var it = pend[k]; if(!it) return;
+      if(it.on){ if(!srv[k]) srv[k] = {u: me, w: ''}; } else delete srv[k];
+      api('setBonafit', k, it.t || k, it.on ? 1 : 0).catch(function(){});
+    });
+    nbPendSave({});
     S.nb = srv; S.nbMissing = false; nbSave(); render();
   }).catch(function(){ S.nbMissing = true; render(); });
 }
 function nbToggle(key, title){
   key = String(key || '').toLowerCase(); if(!key) return;
   var on = !S.nb[key];
-  if(on) S.nb[key] = 1; else delete S.nb[key];
+  if(on) S.nb[key] = {u: fkUser(), w: ''}; else delete S.nb[key];
   nbSave(); render();
   api('setBonafit', key, title, on ? 1 : 0).catch(function(e){
-    if(!S.nbMissing){ S.nbMissing = true; toast('Tanda Tidak Prioritas tersimpan di perangkat ini saja. Pasang Bonafit.gs di Apps Script agar ikut ke HP/PC lain.', true); }
+    var pd = nbPend(); pd[key] = {on: on, t: title}; nbPendSave(pd);
+    if(!S.nbMissing){ S.nbMissing = true; toast('Tanda Tidak Prioritas baru tersimpan di perangkat ini dan akan dikirim saat server tersambung. Pasang Bonafit.gs terbaru di Apps Script agar terlihat semua user.', true); }
   });
 }
 function nbCount(){ var u = {}; (S.rows || []).forEach(function(r){ if(nbOn(r)) u[keyOf(t(r.title))] = 1; }); return Object.keys(u).length; } /* r21: project unik */
