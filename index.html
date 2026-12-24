@@ -8805,6 +8805,72 @@ render = function(){ var r = _rdPq.apply(this, arguments); try{ pqPaint(); }catc
 var _rfPq = resetFilters;
 resetFilters = function(){ S.picQ = ''; return _rfPq.apply(this, arguments); };
 </script>
+<style id="r26-nt">
+.ntb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;margin:0;border:0;border-radius:7px;background:transparent;color:var(--ink-3);cursor:pointer;vertical-align:middle;flex:none}
+.ntb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ntb:hover{background:var(--accent-soft);color:var(--accent)}
+.ntp{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;border:1px dashed var(--ink-3);background:transparent;color:var(--ink-3);font:inherit;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+.ntp svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ntp:hover{border-color:var(--accent);color:var(--accent)}
+span.ntp{cursor:default}span.ntp:hover{border-color:var(--ink-3);color:var(--ink-3)}
+</style>
+<script>
+/* ===== V 2.1.0 (r26): tanda "Tidak perlu dibuat di tender.asuka" (dibagikan ke semua user; sheet "Tanpa Tender" via TanpaTender.gs) ===== */
+S.nt = S.nt || {};
+var NT_ICON = '<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/><path d="M4 4l16 16"/></svg>';
+function ntOn(p){ return !!(p && S.nt[p.key]); }
+function ntLS(){ return 'rfq_nt_' + fkUser(); }
+function ntSave(){ try{ localStorage.setItem(ntLS(), JSON.stringify(Object.keys(S.nt))); }catch(e){} }
+function ntLoadLocal(){ try{ var a = JSON.parse(localStorage.getItem(ntLS()) || '[]'); if(Array.isArray(a)) a.forEach(function(k){ if(!S.nt[k]) S.nt[k] = 1; }); }catch(e){} }
+function ntPend(){ try{ var a = JSON.parse(localStorage.getItem('rfq_nt_pend') || '{}'); return (a && typeof a === 'object') ? a : {}; }catch(e){ return {}; } }
+function ntPendSave(o){ try{ if(Object.keys(o).length) localStorage.setItem('rfq_nt_pend', JSON.stringify(o)); else localStorage.removeItem('rfq_nt_pend'); }catch(e){} }
+function ntTip(p){ var m = S.nt[p.key], who = (m && m.u) ? ' oleh ' + m.u + (m.w ? ' · ' + m.w : '') : ''; return 'Ditandai tidak perlu dibuat di tender.asuka' + who + (can('editor') ? '. Klik untuk membatalkan (berlaku untuk semua user)' : ''); }
+function loadNt(){
+  ntLoadLocal();
+  return api('listNoTender').then(function(a){
+    if(!Array.isArray(a)) return;
+    var srv = {}; a.forEach(function(x){ if(x && typeof x === 'object'){ if(x.k) srv[String(x.k)] = {u: x.u || '', w: x.w || ''}; } else if(x) srv[String(x)] = 1; });
+    var pend = ntPend(), me = fkUser();
+    Object.keys(pend).forEach(function(k){ var it = pend[k]; if(!it) return; if(it.on){ if(!srv[k]) srv[k] = {u: me, w: ''}; } else delete srv[k]; api('setNoTender', k, it.t || k, it.on ? 1 : 0).catch(function(){}); });
+    ntPendSave({}); S.nt = srv; S.ntMissing = false; ntSave(); render();
+  }).catch(function(){ S.ntMissing = true; render(); });
+}
+function ntToggle(key, title){
+  if(!can('editor') || !key) return;
+  var on = !S.nt[key];
+  if(on) S.nt[key] = {u: fkUser(), w: ''}; else delete S.nt[key];
+  ntSave(); render();
+  try{ var dm = document.getElementById('mDetail'); if(dm && dm.classList.contains('open') && S._dk) openDetail(S._dk); }catch(e){}
+  api('setNoTender', key, title, on ? 1 : 0).catch(function(){
+    var pd = ntPend(); pd[key] = {on: on, t: title}; ntPendSave(pd);
+    if(!S.ntMissing){ S.ntMissing = true; toast('Tanda "tanpa tender" tersimpan di perangkat ini dan akan dikirim saat server tersambung. Pasang TanpaTender.gs di Apps Script agar terlihat semua user.', true); }
+  });
+}
+var _teNt = tenderEligible;
+tenderEligible = function(p){ return !ntOn(p) && _teNt(p); };
+var _tcNt = tenderCell;
+tenderCell = function(p, compact){
+  var L = tenderOf(p), k = esc(p.key);
+  if(ntOn(p) && !L){
+    return can('editor')
+      ? '<button type="button" class="ntp" data-ntk="' + k + '" data-ntt="' + esc(t(p.title)) + '" title="' + esc(ntTip(p)) + '">' + NT_ICON + 'Tanpa tender</button>'
+      : '<span class="ntp" title="' + esc(ntTip(p)) + '">' + NT_ICON + 'Tanpa tender</span>';
+  }
+  var h = _tcNt.apply(this, arguments);
+  if(!L && can('editor') && _teNt(p)){
+    h += '<button type="button" class="ntb" data-ntk="' + k + '" data-ntt="' + esc(t(p.title)) + '" title="Tidak perlu dibuat di tender.asuka (semua user akan melihat tandanya)">' + NT_ICON + '</button>';
+  }
+  return h;
+};
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-ntk]'); if(!b) return;
+  e.stopPropagation(); e.preventDefault(); ntToggle(b.dataset.ntk, b.dataset.ntt);
+}, true);
+var _odNt = openDetail;
+openDetail = function(k){ S._dk = k; return _odNt.apply(this, arguments); };
+var _adNt = applyData;
+applyData = function(d){ _adNt(d); try{ loadNt(); }catch(e){} };
+</script>
 <!-- ===== V 2.1.0: Timeline Tender (Menu > Simulasi Timeline Proposal) ===== -->
 <style id="v208-tl">
 #tlFrame{width:100%;display:block;border:0;min-height:640px;background:transparent}
